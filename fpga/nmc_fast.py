@@ -147,6 +147,18 @@ class HwBoard(BoardBase):
     def load_wait(self):
         if self.use_dma: self._cdma_wait()
     def load(self, b, off, n): self.load_start(b, off, n); self.load_wait()
+    def alloc(self, nwords):                    # DDR buffer the CDMA can read (pre-laid-out IF / weight blocks)
+        if self.use_dma:
+            from pynq import allocate
+            buf = allocate(shape=(nwords,), dtype=np.uint32)
+            buf.pa = int(buf.physical_address); return buf
+        return np.zeros(nwords, dtype=np.uint32)
+    def load_buf_start(self, buf, src, b, off, n):   # buf[src:src+n] -> bank b words off..
+        if self.use_dma:
+            self._cdma_start(buf.pa + 4 * src, self.dma_mem_base + 4 * (b * self.bank_words + off), 4 * n)
+        else:
+            self.mem.array[b * self.bank_words + off: b * self.bank_words + off + n] = buf[src:src + n]
+        self.dma_words += n
     def drain(self, b, off, n):                 # bank b words -> drainb[b][off:off+n]
         t0 = time.perf_counter()
         if self.use_dma:
@@ -228,6 +240,9 @@ class SimBoard(BoardBase):
         self._words(b, off, n)[:] = self.stage[b][off:off + n]; self.dma_words += n
     def load_start(self, b, off, n): self.load(b, off, n)
     def load_wait(self): pass
+    def alloc(self, nwords): return np.zeros(nwords, dtype=np.uint32)
+    def load_buf_start(self, buf, src, b, off, n):
+        self._words(b, off, n)[:] = buf[src:src + n]; self.dma_words += n
     def drain(self, b, off, n):
         self.drainb[b][off:off + n] = self._words(b, off, n); self.dma_words += n
         return self.drainb[b]
@@ -285,10 +300,11 @@ def fc_sparse(x, wT, rows=1024):
 # ============================================================================= conv layer
 _PLANS = {}
 class ConvRunner:
-    def __init__(self, bd, host_pp=False, read_perf=True, pp_banks=None):
+    def __init__(self, bd, host_pp=False, read_perf=True, pp_banks=None, prelayout=True):
         self.bd, self.host_pp, self.read_perf = bd, host_pp, read_perf
         self.pp_banks = 0 if host_pp else ((1 << bd.nb) - 1 if pp_banks is None else pp_banks)
         self.host_pp = self.pp_banks == 0      # no bank with a post-proc unit -> whole layer on the ARM
+        self.prelayout = prelayout
         self.qp_loaded = [None] * bd.nb          # (layer id, k0, k1) whose requant params are in the bank
         self.regs = {}                           # conv descriptor / UNIT_MASK values already written
 
@@ -319,11 +335,26 @@ class ConvRunner:
         y = np.empty((layer.Cout, layer.OH // pool, layer.OW // pool), dtype=np.int8) if not self.host_pp else None
         has_pp = lambda b: (self.pp_banks >> b) & 1
         relu = bool(L["relu"])
+        sh = L["shift"].astype(np.int64)                  # per-channel requant constants for ARM-side tiles
+        qm = L["mult"].astype(np.int64).reshape(-1, 1, 1); qs = sh.reshape(-1, 1, 1)
+        qc = (L["bias"] * L["mult"] + np.where(sh > 0, np.int64(1) << np.maximum(sh - 1, 0), 0)).reshape(-1, 1, 1)
         res_if, res_w = [None] * nb, [None] * nb
         st = dict(crit=0, macs=0, words_in=0, words_out=0, steps=len(steps), t_load=0.0, t_run=0.0, t_pp=0.0,
                   t_drain=0.0, t_prep=0.0)
         patch_c = 3 * S + K
 
+        # every (spatial tile, Cin pass) IF block and (kernel tile, Cin pass) weight block is written ONCE into a
+        # DDR buffer on first use (during compute) and DMA'd from there each time a bank needs it again:
+        # the ARM copies ~1/3 of the data it used to, and no staging copy is needed for re-used blocks
+        lay = self.prelayout and hasattr(bd, "alloc")
+        if lay:
+            jobs_all = [j for rnd in rounds for j in rnd if j is not None]
+            sp = {j.sid: j for j in jobs_all}; kt = {j.kt: j for j in jobs_all}
+            n_if = sum(cin * tp.in_extent(j.oh, layer) * tp.in_extent(j.ow, layer) for j in sp.values())
+            n_w = sum(j.nk * cin * K * K for j in kt.values())
+            self.lay_if = self._grow("if", n_if)
+            self.lay_w = self._grow("w", n_w)
+            if_off, w_off, top = {}, {}, [0, 0]
         regs = self.regs                         # register state as it WILL be after the steps prepared so far
         def prep(step):                          # host side of a step (runs while the previous step computes):
             t0 = time.perf_counter()             # residency, staging buffers, descriptor diff
@@ -333,7 +364,23 @@ class ConvRunner:
                 mask |= 1 << b
                 ih, iw = tp.in_extent(j.oh, layer), tp.in_extent(j.ow, layer)
                 lo = hi = None
-                if res_if[b] != (j.sid, c0, c1):
+                if lay:
+                    if res_if[b] != (j.sid, c0, c1):
+                        res_if[b] = (j.sid, c0, c1)
+                        n = cg * ih * iw; key = (j.sid, p)
+                        if key not in if_off:
+                            if_off[key] = o = top[0]; top[0] += n
+                            self.lay_if[o:o + n].reshape(cg, ih, iw)[...] = \
+                                xp[c0:c1, j.oy0 * S:j.oy0 * S + ih, j.ox0 * S:j.ox0 * S + iw]
+                        loads.append((b, plan.if_base, n, self.lay_if, if_off[key]))
+                    if res_w[b] != (j.kt, c0, c1):
+                        res_w[b] = (j.kt, c0, c1)
+                        n = j.nk * cg * K * K; key = (j.kt, p)
+                        if key not in w_off:
+                            w_off[key] = o = top[1]; top[1] += n
+                            self.lay_w[o:o + n].reshape(j.nk, cg, K, K)[...] = wu[j.k0:j.k1, c0:c1]
+                        loads.append((b, plan.w_base, n, self.lay_w, w_off[key]))
+                elif res_if[b] != (j.sid, c0, c1):
                     res_if[b] = (j.sid, c0, c1)
                     n = cg * ih * iw
                     bd.stage[b][plan.if_base:plan.if_base + n].reshape(cg, ih, iw)[...] = \
@@ -344,7 +391,7 @@ class ConvRunner:
                     n = j.nk * cg * K * K
                     bd.stage[b][plan.w_base:plan.w_base + n].reshape(j.nk, cg, K, K)[...] = wu[j.k0:j.k1, c0:c1]
                     lo = plan.w_base if lo is None else lo; hi = plan.w_base + n
-                if lo is not None: loads.append((b, lo, hi - lo))    # one transfer (IF..W are adjacent)
+                if lo is not None: loads.append((b, lo, hi - lo, None, 0))   # one transfer (IF..W are adjacent)
                 if p == 0:                       # new job: whole descriptor (only changed words are written)
                     vals = (iw, K, K, cg, j.nk, S, j.oh, j.ow, cg * K * K, ih * iw, j.oh * j.ow, S * iw,
                             plan.if_base, plan.w_base, plan.of_base, S * patch_c, patch_c * patch_c, 0)
@@ -366,10 +413,13 @@ class ConvRunner:
                 if not self.host_pp and not has_pp(b):        # this bank has no post-proc unit: ARM, per tile
                     t0 = time.perf_counter()
                     n = j.nk * j.oh * j.ow
-                    a = buf[plan.of_base:plan.of_base + n].view(np.int32).reshape(j.nk, j.oh, j.ow).astype(np.int64)
-                    if pool > 1: a = vi.maxpool(a, pool)
-                    q = vi.requant(a, L["bias"][j.k0:j.k1], L["mult"][j.k0:j.k1], L["shift"][j.k0:j.k1], relu)
-                    y[j.k0:j.k1, j.oy0 // pool:j.oy0 // pool + a.shape[1], j.ox0 // pool:j.ox0 // pool + a.shape[2]] = q
+                    a = buf[plan.of_base:plan.of_base + n].view(np.int32).reshape(j.nk, j.oh, j.ow)
+                    if pool > 1:                              # pool on int32 first (requant is monotone)
+                        a = a.reshape(j.nk, j.oh // pool, pool, j.ow // pool, pool).max(axis=(2, 4))
+                    v = a.astype(np.int64)                    # ((acc + b) * m + rnd) >> s == (acc*m + (b*m + rnd)) >> s
+                    v *= qm[j.k0:j.k1]; v += qc[j.k0:j.k1]; v >>= qs[j.k0:j.k1]
+                    np.clip(v, 0 if relu else -128, 127, out=v)
+                    y[j.k0:j.k1, j.oy0 // pool:j.oy0 // pool + a.shape[1], j.ox0 // pool:j.ox0 // pool + a.shape[2]] = v
                     st["t_hostpp"] = st.get("t_hostpp", 0.0) + time.perf_counter() - t0
                 elif self.host_pp:
                     n = j.nk * j.oh * j.ow
@@ -383,8 +433,10 @@ class ConvRunner:
         for i, (r, p) in enumerate(steps):
             (loads, writes), last = nxt, p == len(passes) - 1
             t0 = time.perf_counter()
-            for k, (b, off, n) in enumerate(loads):
-                bd.load_start(b, off, n); st["words_in"] += n
+            for k, (b, off, n, buf, src) in enumerate(loads):
+                if buf is None: bd.load_start(b, off, n)
+                else: bd.load_buf_start(buf, src, b, off, n)
+                st["words_in"] += n
                 if k == 0:                                     # register writes while the first DMA runs
                     for off_, v in writes: bd.cfg_w(off_, v)
                 bd.load_wait()
@@ -434,6 +486,14 @@ class ConvRunner:
             st["t_hostpp"] = time.perf_counter() - t0
         return y, st
 
+    _bufs = {}                                   # DDR layout buffers, per board, kept across layers and images
+    def _grow(self, name, n):
+        key = (id(self.bd), name)
+        buf = ConvRunner._bufs.get(key)
+        if buf is None or buf.shape[0] < n:
+            if buf is not None and hasattr(buf, "freebuffer"): buf.freebuffer()
+            buf = ConvRunner._bufs[key] = self.bd.alloc(max(n, 1 << 20))
+        return buf
     def _load_qp(self, lid, L, jobs):
         bd = self.bd
         groups = {}
@@ -450,9 +510,10 @@ class ConvRunner:
             for b in banks: self.qp_loaded[b] = (lid_, k0, k1)
 
 # ============================================================================= network
-def run_network(bd, model, x, tilings, host_pp=False, read_perf=True, ref=None, log=print, mhz=60.0, pp_banks=None):
-    cr = ConvRunner(bd, host_pp=host_pp, read_perf=read_perf, pp_banks=pp_banks)
-    tot = dict(crit=0, macs=0, words=0, load=0.0, run=0.0, pp=0.0, drain=0.0, fc=0.0, hostpp=0.0)
+def run_network(bd, model, x, tilings, host_pp=False, read_perf=True, ref=None, log=print, mhz=60.0, pp_banks=None,
+                prelayout=True):
+    cr = ConvRunner(bd, host_pp=host_pp, read_perf=read_perf, pp_banks=pp_banks, prelayout=prelayout)
+    tot = dict(crit=0, macs=0, words=0, load=0.0, run=0.0, pp=0.0, drain=0.0, fc=0.0, hostpp=0.0, prep=0.0)
     acts, ok = [], True
     t_all = time.perf_counter()
     log(f"{'layer':9} {'shape':>16} {'NMC cycles':>11} {'steps':>6} {'DMA Mw':>7} {'load s':>7} {'run s':>7} {'pp+drain':>8} {'layer s':>8}  check")
@@ -465,7 +526,7 @@ def run_network(bd, model, x, tilings, host_pp=False, read_perf=True, ref=None, 
             dt = time.perf_counter() - t0
             tot["crit"] += st["crit"]; tot["macs"] += st["macs"]; tot["words"] += st["words_in"] + st["words_out"]
             tot["load"] += st["t_load"]; tot["run"] += st["t_run"]; tot["pp"] += st["t_pp"]; tot["drain"] += st["t_drain"]
-            tot["hostpp"] += st.get("t_hostpp", 0.0)
+            tot["hostpp"] += st.get("t_hostpp", 0.0); tot["prep"] += st["t_prep"]
             shape = f"{cin}x{H}x{W}->{L['cout']}"
             line = (f"{L['name']:9} {shape:>16} {st['crit']:>11} {st['steps']:>6} "
                     f"{(st['words_in'] + st['words_out']) / 1e6:>7.2f} {st['t_load']:>7.2f} {st['t_run']:>7.2f} "

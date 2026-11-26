@@ -3,13 +3,18 @@
   "port": 8080,
   "demo": false,
   "workdir": "/home/xilinx/jupyter_notebooks/nmc_accelerator",
-  "bringup_cmd": "sudo -E python3 pynq_bringup.py --bit nmc.bit --banks 4 --pp-mask 3 --no-perf-check",
+  "bringup_cmd": "sudo -E python3 pynq_bringup.py --bit nmc.bit --banks 4 --pp-mask 0xf --no-perf-check",
   "bringup_once": true,
   "bringup_timeout": 300,
-  "run_cmd": "sudo -E python3 pynq_run_network.py --bit nmc.bit --banks 4 --model models/vgg16 --tilings models/vgg16/tilings.json --image {image} --classes models/vgg16/classes.txt",
+  "run_cmd": "sudo -E python3 pynq_run_fast.py --bit nmc.bit --banks 4 --model models/vgg16 --image {image} --classes models/vgg16/classes.txt --cdma-base 0x7E200000 --mhz 71.43",
   "run_timeout": 900,
   "result_json": "",
   "highlights": [
+    {
+      "label": "Inference time (per image)",
+      "regex": "inference time \\(input tensor -> logits\\): ([\\d\\.]+) s",
+      "unit": "s"
+    },
     {
       "label": "Throughput (compute only)",
       "regex": "([\\d\\.]+) GOPS",
@@ -36,28 +41,28 @@
       "unit": ""
     },
     {
-      "label": "Host load",
-      "regex": "host:.*?load ([\\d\\.]+) s",
+      "label": "DMA load + descriptors",
+      "regex": "load\\+desc ([\\d\\.]+) s",
       "unit": "s"
     },
     {
-      "label": "Host run",
+      "label": "Accelerator run",
       "regex": "host:.*?\\brun ([\\d\\.]+) s",
       "unit": "s"
     },
     {
-      "label": "Host drain",
+      "label": "Post-proc (on chip)",
+      "regex": "post-proc ([\\d\\.]+) s",
+      "unit": "s"
+    },
+    {
+      "label": "Drain (DMA)",
       "regex": "drain ([\\d\\.]+) s",
       "unit": "s"
     },
     {
-      "label": "Requant / pool / FC (ARM)",
-      "regex": "requant/pool/fc ([\\d\\.]+) s",
-      "unit": "s"
-    },
-    {
-      "label": "Script wall time",
-      "regex": ";\\s+wall ([\\d\\.]+) s",
+      "label": "FC layers (ARM)",
+      "regex": "FC ([\\d\\.]+) s",
       "unit": "s"
     }
   ],

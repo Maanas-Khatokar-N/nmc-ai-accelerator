@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--host-pp", action="store_true", help="requant/ReLU/pool on the ARM instead of on chip")
     ap.add_argument("--pp-banks", type=lambda x: int(x, 0),
                     help="banks with a post-proc unit (PP_BANKS build parameter); default: detected at start")
+    ap.add_argument("--no-prelayout", action="store_true", help="old per-step staging copies (for comparison)")
     ap.add_argument("--sim-pp-banks", type=lambda x: int(x, 0), help="--sim only: model a build with these PP banks")
     ap.add_argument("--no-perf", action="store_true", help="do not read the cycle counters (saves a little time)")
     ap.add_argument("--json", help="write predictions + timings of the last image to this file (web console)")
@@ -100,7 +101,8 @@ def main():
     for name, x, t_pre in inputs:
         print(f"\n=== {name} ===")
         logits, acts, ok, tot, wall = nf.run_network(bd, model, x, til, host_pp=a.host_pp, read_perf=not a.no_perf,
-                                                     ref=ref, mhz=mhz, pp_banks=pp_banks)
+                                                     ref=ref, mhz=mhz, pp_banks=pp_banks,
+                                                     prelayout=not a.no_prelayout)
         ok_all &= ok
         if logits is not None and np.ndim(logits) == 1 and logits.size > 10:
             print("top-5:")
@@ -114,7 +116,8 @@ def main():
             print(f"NMC compute {tot['crit']} cycles = {tot['crit'] / (mhz * 1e6):.3f} s at {mhz:.1f} MHz "
                   f"({tot['macs']} MACs, {2 * tot['macs'] / tot['crit'] * mhz / 1e3:.2f} GOPS compute-only)")
         print(f"host: load+desc {tot['load']:.2f} s  run {tot['run']:.2f} s  post-proc {tot['pp']:.2f} s  "
-              f"drain {tot['drain']:.2f} s  FC {tot['fc']:.2f} s  host-pp {tot['hostpp']:.2f} s;  "
+              f"drain {tot['drain']:.2f} s  FC {tot['fc']:.2f} s  host-pp {tot['hostpp']:.2f} s  "
+              f"ARM prep {tot['prep']:.2f} s (overlapped);  "
               f"DMA words {tot['words'] / 1e6:.1f} M;  image preprocessing {t_pre:.2f} s")
         print(f"inference time (input tensor -> logits): {wall:.2f} s"
               f"  = {(wall + t_pre):.2f} s including JPEG decode/resize")
