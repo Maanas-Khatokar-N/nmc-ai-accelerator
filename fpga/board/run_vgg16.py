@@ -4,7 +4,7 @@ Whole-network VGG-16 inference on the PYNQ-Z2 NMC cluster - fast runtime (see nm
 
 On the board (as root), with nmc.bit/.hwh of the DMA build (axi_cdma_0 in the block design):
 
-  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image test_img/ball.jpg
+  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image ball.jpg
   sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image a.jpg b.jpg c.jpg   # model loaded once
   sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --ref models/vgg16/ref.npz  # bit-exact check
        --mhz 66.67     set FCLK0 before running (only up to what the timing report allows, see fpga/vivado/reports/summary.md)

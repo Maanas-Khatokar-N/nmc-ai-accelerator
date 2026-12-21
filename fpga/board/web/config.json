@@ -2,7 +2,7 @@
   "title": "NMC Accelerator",
   "port": 8080,
   "demo": false,
-  "workdir": "/home/xilinx/jupyter_notebooks/nmc_accelerator",
+  "workdir": "..",
   "bringup_cmd": "sudo -E python3 board_selftest.py --bit nmc.bit --banks 4 --pp-mask 0xf --no-perf-check",
   "bringup_once": true,
   "bringup_timeout": 300,

@@ -23,7 +23,11 @@ S = dict(status="idle", stage="idle", phase=None, log=[], started=None, ended=No
 
 
 def cfg():
-    return json.loads((ROOT / "config.json").read_text())
+    c = json.loads((ROOT / "config.json").read_text())
+    # a relative workdir is taken relative to this folder ("..": the board folder this web/ sits in)
+    wd = c.get("workdir", "..")
+    c["workdir"] = str(wd if os.path.isabs(wd) else (ROOT / wd).resolve())
+    return c
 
 
 def log(line):

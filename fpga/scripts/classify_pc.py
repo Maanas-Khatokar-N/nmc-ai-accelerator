@@ -2,8 +2,8 @@
 """
 PC side: classify images with the bit-exact INTEGER model (what the board must reproduce) and, optionally, FP32 torch.
 
-    python fpga/scripts/classify_pc.py --model fpga/models/vgg16 --image cat.jpg dog.jpg --classes fpga/models/vgg16/classes.txt
-    python fpga/scripts/classify_pc.py --model fpga/models/vgg16 --image cat.jpg --fp32 --save-ref      # + torch comparison + ref for the board
+    python fpga/scripts/classify_pc.py --model fpga/board/models/vgg16 --image cat.jpg dog.jpg --classes fpga/board/models/vgg16/classes.txt
+    python fpga/scripts/classify_pc.py --model fpga/board/models/vgg16 --image cat.jpg --fp32 --save-ref      # + torch comparison + ref for the board
 
 --save-ref writes <model>/ref_<imagename>.npz (+ input_q_<imagename>.npy); on the board then run
   run_vgg16.py ... --input input_q_<imagename>.npy --ref ref_<imagename>.npz
