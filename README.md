@@ -8,7 +8,8 @@
 
 ---
 
-This repository implements a near-memory computing (NMC) architecture for CNN inference in synthesizable Verilog, verifies it bit-exactly against NumPy golden models, and runs the full **VGG-16** network on a **PYNQ-Z2** FPGA with the on-board ARM as host. The architecture is based on *"A Scalable All-Digital Near-Memory Computing Architecture for Edge AIoT Applications"* (IEEE Access, 2025).
+This repository implements a near-memory computing (NMC) architecture for CNN inference in synthesizable Verilog, verifies it bit-exactly against NumPy golden models, and runs the full **VGG-16** network on a **PYNQ-Z2** FPGA with the on-board ARM as host.
+The architecture is based on *"A Scalable All-Digital Near-Memory Computing Architecture for Edge AIoT Applications"* (IEEE Access, 2025).
 
 ## Contents
 
@@ -30,8 +31,10 @@ rtl/
 ├── memory/      sram_macro (4096 × 32 b), sram_bank (8 interleaved macros)
 ├── regfile/     register files with Dirty/Valid bits, ping-pong variants, psum RF
 ├── pe/          mac (INT8 × INT8 → INT32), pe, pe_array (4 × 4)
-├── control/     address generator (tile scheduler, compute sequencer, load / store / reload
-│                generators) and access controller
+├── control/
+│   ├── addgen/  address generator: tile scheduler, compute sequencer, load and
+│   │            store / reload generators
+│   └── access/  access controller
 ├── nmc/         nmc_unit, perf_counters
 ├── postproc/    postproc_unit (max-pool → requant → ReLU), requant
 ├── cluster/     nmc_cluster (4 banks), nmc_regs (register block), nmc_top
@@ -41,9 +44,24 @@ tb/
 └── integration/ NMC unit, cluster and register-bus level tests
 scripts/         NumPy golden models that drive the RTL simulations
 fpga/
-├── board/       bitstream (nmc.bit / .hwh), driver, VGG-16 runner, self-test, models, web console
-├── scripts/     INT8 quantization, PC-side classification
-└── vivado/      report scripts and implementation reports
+├── board/       everything copied to the PYNQ-Z2
+│   ├── nmc.bit / nmc.hwh      bitstream and hardware handoff
+│   ├── nmc_driver.py          register / CDMA driver
+│   ├── run_vgg16.py           network runner (board, or --sim on a PC)
+│   ├── board_selftest.py      bring-up checks
+│   ├── tiling_plan.py         layer → job / pass / round splitter
+│   ├── int_model.py           bit-exact integer model and model-package format
+│   ├── preprocess.py          ImageNet preprocessing (resize, crop, normalise)
+│   ├── models/
+│   │   ├── vgg16/             quantized VGG-16: weights, requant params, tilings, reference
+│   │   └── synth/             small synthetic network for quick tests
+│   └── web/                   browser console (server.py, static/)
+├── scripts/     INT8 quantization, ImageNet class export, PC-side classification
+└── vivado/
+    ├── scripts/ report generation Tcl
+    └── reports/ timing, utilization, power and DRC reports
+docs/
+└── images/      figures used in this README
 ```
 
 ---
@@ -52,7 +70,6 @@ fpga/
 
 The accelerator is a cluster of **4 identical slices**. Each slice is one SRAM bank, one NMC unit that computes convolutions out of that bank, and one post-processing unit that turns the INT32 output into the next layer's INT8 input. The host writes data and a layer descriptor per bank, starts a round, and gets an interrupt when every selected unit is done.
 
-<!-- TODO: add image at docs/images/architecture.png -->
 <p align="center">
   <img src="docs/images/architecture.png" alt="NMC cluster architecture" width="800">
   <br>
@@ -70,7 +87,6 @@ Each 128 KB bank has 8 single-port macros with low-order interleaving (word *w* 
 
 Units never touch another bank, so there is no inter-unit arbitration. When the host and the NMC hit the same macro in the same cycle, the host wins and the NMC request is retried.
 
-<!-- TODO: add image at docs/images/memory.png -->
 <p align="center">
   <img src="docs/images/memory.png" alt="SRAM bank organization" width="800">
   <br>
@@ -79,7 +95,6 @@ Units never touch another bank, so there is no inter-unit arbitration. When the 
 
 ### NMC unit and dataflow
 
-<!-- TODO: add image at docs/images/nmc_unit.png -->
 <p align="center">
   <img src="docs/images/nmc_unit.png" alt="NMC unit" width="800">
   <br>
@@ -136,6 +151,12 @@ Layers larger than one bank are split in software (`fpga/board/tiling_plan.py`) 
 
 Early layers use a *spatial* policy (banks take different image tiles); deep layers use a *kernel* policy (banks take different output channels). The VGG-16 plan is in `fpga/board/models/vgg16/tilings.json`.
 
+<p align="center">
+  <img src="docs/images/vgg16_tiling.png" alt="VGG-16 tiling plan" width="800">
+  <br>
+  <em>Figure 4: VGG-16 tiling plan across the 4 banks</em>
+</p>
+
 ---
 
 ## FPGA implementation
@@ -147,19 +168,19 @@ The design runs on a **PYNQ-Z2** (`xc7z020clg400-1`, Vivado 2025.2):
 - On the FPGA, SRAM macros map to block RAM, register files to LUTRAM, and MACs to DSP48E1 slices.
 - Conv layers, ReLU and max-pool run on the accelerator; the FC layers run on the ARM.
 
-<!-- TODO: add image at docs/images/vivado_block_design.png -->
 <p align="center">
   <img src="docs/images/vivado_block_design.png" alt="Vivado block design" width="800">
   <br>
-  <em>Figure 4: Vivado block design</em>
+  <em>Figure 5: Vivado block design</em>
 </p>
 
-<!-- TODO: add image at docs/images/schematic.png -->
 <p align="center">
   <img src="docs/images/schematic.png" alt="Schematic" width="800">
   <br>
-  <em>Figure 5: Schematic</em>
+  <em>Figure 6: Schematic</em>
 </p>
+
+<div align="center">
 
 | Interface | Base address |
 |---|---|
@@ -167,25 +188,47 @@ The design runs on a **PYNQ-Z2** (`xc7z020clg400-1`, Vivado 2025.2):
 | SRAM window | `0x4008_0000` (512 KB) |
 | AXI CDMA | `0x7E20_0000` |
 
-**Implementation results** (full reports in [`fpga/vivado/reports/`](fpga/vivado/reports/)):
+</div>
+
+<div align="center">
+
+**Implementation results** (full reports in [`fpga/vivado/reports/`](fpga/vivado/reports/))
 
 | Clock | WNS | LUT | FF | BRAM (36 Kb) | DSP | Power |
 |---|---|---|---|---|---|---|
 | 71.43 MHz | +1.554 ns | 34,906 (65.6 %) | 22,402 (21.1 %) | 132 (94.3 %) | 72 (32.7 %) | 1.62 W |
 
+</div>
+
 ---
 
 ## Results
 
+Measured on the PYNQ-Z2 with `run_vgg16.py`, 4 banks at 71.43 MHz:
+
 | | |
 |---|---|
 | Network | VGG-16, ImageNet, INT8 weights and activations |
-| Hardware | 4 banks, 64 PEs, 71.43 MHz |
-| Time per image | **≈ 10.5 s** (input tensor → logits) |
-| Correctness | **Bit-exact** with the integer reference on every layer |
-| Example | `ball.jpg` → top-1 *baseball* |
+| Hardware | 4 banks, 64 PEs, 71.43 MHz (peak 9.14 GOPS) |
+| Time per image | **11.05 s** input tensor → logits (11.18 s including JPEG decode / resize) |
+| NMC compute | 387,958,208 cycles = 5.43 s for 15.35 G MACs → **5.65 GOPS** compute-only |
+| Data movement | 90.8 M words over DMA |
+| Correctness | **Bit-exact** with the integer reference on every layer (`--ref`) |
+| Example | ant image → top-1 *ant* (98.8 %) |
 
-In simulation, the basic milestone (a 4 × 4 tile with a 3 × 3 kernel) produces all 16 outputs in **9 compute cycles**.
+Where the 11.05 s goes (host-side wall time):
+
+| Load + descriptors | Conv run | Post-proc | Drain | FC (ARM) |
+|---|---|---|---|---|
+| 2.05 s | 6.14 s | 0.43 s | 0.47 s | 1.25 s |
+
+ARM-side preparation of the next tiles (3.82 s) overlaps with accelerator runs. The 13 conv layers take 0.37 to 1.22 s each, and the three FC layers 1.24 s together.
+
+<p align="center">
+  <img src="docs/images/vgg16_run.png" alt="VGG-16 run on the PYNQ-Z2" width="800">
+  <br>
+  <em>Figure 7: Per-layer log of a VGG-16 run on the PYNQ-Z2</em>
+</p>
 
 ---
 
