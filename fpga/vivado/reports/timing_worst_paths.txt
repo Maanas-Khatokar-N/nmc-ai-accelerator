@@ -1,0 +1,1677 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Mon Dec 21 12:34:14 2026
+| Host         : MKN_Asus running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 20 -nworst 1 -sort_by slack -input_pins -file K:/IIT_Dh/Projects/nmc-ai-accelerator/fpga/vivado/reports/timing_worst_paths.txt
+| Design       : nmc_system_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Physopt postRoute
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.554ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[8]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        12.050ns  (logic 1.892ns (15.701%)  route 10.158ns (84.299%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.867ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.289    15.046    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X108Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[8]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.688    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X108Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[8]/C
+                         clock pessimism              0.115    16.982    
+                         clock uncertainty           -0.213    16.769    
+    SLICE_X108Y21        FDCE (Setup_fdce_C_CE)      -0.169    16.600    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[8]
+  -------------------------------------------------------------------
+                         required time                         16.600    
+                         arrival time                         -15.046    
+  -------------------------------------------------------------------
+                         slack                                  1.554    
+
+Slack (MET) :             1.644ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[14]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.922ns  (logic 1.892ns (15.870%)  route 10.030ns (84.130%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.864ns = ( 16.865 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.161    14.918    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y23        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[14]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.685    16.865    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y23        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[14]/C
+                         clock pessimism              0.115    16.979    
+                         clock uncertainty           -0.213    16.766    
+    SLICE_X106Y23        FDCE (Setup_fdce_C_CE)      -0.205    16.561    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[14]
+  -------------------------------------------------------------------
+                         required time                         16.561    
+                         arrival time                         -14.918    
+  -------------------------------------------------------------------
+                         slack                                  1.644    
+
+Slack (MET) :             1.644ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[15]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.922ns  (logic 1.892ns (15.870%)  route 10.030ns (84.130%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.864ns = ( 16.865 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.161    14.918    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y23        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[15]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.685    16.865    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y23        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[15]/C
+                         clock pessimism              0.115    16.979    
+                         clock uncertainty           -0.213    16.766    
+    SLICE_X106Y23        FDCE (Setup_fdce_C_CE)      -0.205    16.561    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[15]
+  -------------------------------------------------------------------
+                         required time                         16.561    
+                         arrival time                         -14.918    
+  -------------------------------------------------------------------
+                         slack                                  1.644    
+
+Slack (MET) :             1.647ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[11]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.922ns  (logic 1.892ns (15.870%)  route 10.030ns (84.130%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.867ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.161    14.918    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[11]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.688    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[11]/C
+                         clock pessimism              0.115    16.982    
+                         clock uncertainty           -0.213    16.769    
+    SLICE_X106Y21        FDCE (Setup_fdce_C_CE)      -0.205    16.564    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[11]
+  -------------------------------------------------------------------
+                         required time                         16.564    
+                         arrival time                         -14.918    
+  -------------------------------------------------------------------
+                         slack                                  1.647    
+
+Slack (MET) :             1.647ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[5]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.922ns  (logic 1.892ns (15.870%)  route 10.030ns (84.130%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.867ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.161    14.918    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.688    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[5]/C
+                         clock pessimism              0.115    16.982    
+                         clock uncertainty           -0.213    16.769    
+    SLICE_X106Y21        FDCE (Setup_fdce_C_CE)      -0.205    16.564    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[5]
+  -------------------------------------------------------------------
+                         required time                         16.564    
+                         arrival time                         -14.918    
+  -------------------------------------------------------------------
+                         slack                                  1.647    
+
+Slack (MET) :             1.647ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[7]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.922ns  (logic 1.892ns (15.870%)  route 10.030ns (84.130%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.867ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.161    14.918    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.688    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[7]/C
+                         clock pessimism              0.115    16.982    
+                         clock uncertainty           -0.213    16.769    
+    SLICE_X106Y21        FDCE (Setup_fdce_C_CE)      -0.205    16.564    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[7]
+  -------------------------------------------------------------------
+                         required time                         16.564    
+                         arrival time                         -14.918    
+  -------------------------------------------------------------------
+                         slack                                  1.647    
+
+Slack (MET) :             1.647ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[9]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.922ns  (logic 1.892ns (15.870%)  route 10.030ns (84.130%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.867ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.161    14.918    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[9]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.688    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y21        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[9]/C
+                         clock pessimism              0.115    16.982    
+                         clock uncertainty           -0.213    16.769    
+    SLICE_X106Y21        FDCE (Setup_fdce_C_CE)      -0.205    16.564    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[9]
+  -------------------------------------------------------------------
+                         required time                         16.564    
+                         arrival time                         -14.918    
+  -------------------------------------------------------------------
+                         slack                                  1.647    
+
+Slack (MET) :             1.667ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[0]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.902ns  (logic 1.892ns (15.896%)  route 10.010ns (84.104%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.868ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.141    14.898    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.689    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[0]/C
+                         clock pessimism              0.115    16.983    
+                         clock uncertainty           -0.213    16.770    
+    SLICE_X106Y20        FDCE (Setup_fdce_C_CE)      -0.205    16.565    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[0]
+  -------------------------------------------------------------------
+                         required time                         16.565    
+                         arrival time                         -14.898    
+  -------------------------------------------------------------------
+                         slack                                  1.667    
+
+Slack (MET) :             1.667ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[1]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.902ns  (logic 1.892ns (15.896%)  route 10.010ns (84.104%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.868ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.141    14.898    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.689    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[1]/C
+                         clock pessimism              0.115    16.983    
+                         clock uncertainty           -0.213    16.770    
+    SLICE_X106Y20        FDCE (Setup_fdce_C_CE)      -0.205    16.565    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[1]
+  -------------------------------------------------------------------
+                         required time                         16.565    
+                         arrival time                         -14.898    
+  -------------------------------------------------------------------
+                         slack                                  1.667    
+
+Slack (MET) :             1.667ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[3]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.902ns  (logic 1.892ns (15.896%)  route 10.010ns (84.104%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.868ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.141    14.898    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.689    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[3]/C
+                         clock pessimism              0.115    16.983    
+                         clock uncertainty           -0.213    16.770    
+    SLICE_X106Y20        FDCE (Setup_fdce_C_CE)      -0.205    16.565    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[3]
+  -------------------------------------------------------------------
+                         required time                         16.565    
+                         arrival time                         -14.898    
+  -------------------------------------------------------------------
+                         slack                                  1.667    
+
+Slack (MET) :             1.667ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[6]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.902ns  (logic 1.892ns (15.896%)  route 10.010ns (84.104%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.868ns = ( 16.868 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.141    14.898    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.689    16.868    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y20        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[6]/C
+                         clock pessimism              0.115    16.983    
+                         clock uncertainty           -0.213    16.770    
+    SLICE_X106Y20        FDCE (Setup_fdce_C_CE)      -0.205    16.565    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[6]
+  -------------------------------------------------------------------
+                         required time                         16.565    
+                         arrival time                         -14.898    
+  -------------------------------------------------------------------
+                         slack                                  1.667    
+
+Slack (MET) :             1.684ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[10]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.883ns  (logic 1.892ns (15.923%)  route 9.991ns (84.077%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.865ns = ( 16.865 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.121    14.879    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y22        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[10]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.686    16.865    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y22        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[10]/C
+                         clock pessimism              0.115    16.980    
+                         clock uncertainty           -0.213    16.767    
+    SLICE_X106Y22        FDCE (Setup_fdce_C_CE)      -0.205    16.562    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[10]
+  -------------------------------------------------------------------
+                         required time                         16.562    
+                         arrival time                         -14.879    
+  -------------------------------------------------------------------
+                         slack                                  1.684    
+
+Slack (MET) :             1.684ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[12]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.883ns  (logic 1.892ns (15.923%)  route 9.991ns (84.077%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.865ns = ( 16.865 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.121    14.879    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y22        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[12]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.686    16.865    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y22        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[12]/C
+                         clock pessimism              0.115    16.980    
+                         clock uncertainty           -0.213    16.767    
+    SLICE_X106Y22        FDCE (Setup_fdce_C_CE)      -0.205    16.562    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[12]
+  -------------------------------------------------------------------
+                         required time                         16.562    
+                         arrival time                         -14.879    
+  -------------------------------------------------------------------
+                         slack                                  1.684    
+
+Slack (MET) :             1.684ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[13]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.883ns  (logic 1.892ns (15.923%)  route 9.991ns (84.077%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=7)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.865ns = ( 16.865 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.354    10.639    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X78Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/I5
+    SLICE_X78Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.763 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/pend[2]_i_5__1/O
+                         net (fo=4, routed)           0.578    11.341    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/g_bank[2].nmc_grant[2]
+    SLICE_X75Y25                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/I3
+    SLICE_X75Y25         LUT4 (Prop_lut4_I3_O)        0.118    11.459 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/pend[2]_i_1__5/O
+                         net (fo=3, routed)           0.929    12.388    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rem[2]
+    SLICE_X76Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/I1
+    SLICE_X76Y26         LUT6 (Prop_lut6_I1_O)        0.326    12.714 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1/O
+                         net (fo=5, routed)           0.919    13.633    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_3__1_n_0
+    SLICE_X93Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/I0
+    SLICE_X93Y26         LUT6 (Prop_lut6_I0_O)        0.124    13.757 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left[15]_i_1__1/O
+                         net (fo=39, routed)          1.121    14.879    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/d_ptr[0]
+    SLICE_X106Y22        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[13]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.686    16.865    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/aclk
+    SLICE_X106Y22        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[13]/C
+                         clock pessimism              0.115    16.980    
+                         clock uncertainty           -0.213    16.767    
+    SLICE_X106Y22        FDCE (Setup_fdce_C_CE)      -0.205    16.562    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_unit/u_ag/u_load/rows_left_reg[13]
+  -------------------------------------------------------------------
+                         required time                         16.562    
+                         arrival time                         -14.879    
+  -------------------------------------------------------------------
+                         slack                                  1.684    
+
+Slack (MET) :             1.728ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[12]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.646ns  (logic 1.987ns (17.062%)  route 9.659ns (82.938%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=6 MUXF7=1)
+  Clock Path Skew:        -0.005ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 16.876 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.374    10.659    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X80Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/I5
+    SLICE_X80Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.783 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/O
+                         net (fo=1, routed)           0.000    10.783    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1_n_0
+    SLICE_X80Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/I1
+    SLICE_X80Y26         MUXF7 (Prop_muxf7_I1_O)      0.245    11.028 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/O
+                         net (fo=2, routed)           0.718    11.746    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1_n_0
+    SLICE_X80Y27                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/I1
+    SLICE_X80Y27         LUT6 (Prop_lut6_I1_O)        0.298    12.044 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/O
+                         net (fo=7, routed)           1.354    13.398    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/rd_fire
+    SLICE_X101Y38                                                     r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/I1
+    SLICE_X101Y38        LUT4 (Prop_lut4_I1_O)        0.120    13.518 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/O
+                         net (fo=31, routed)          1.124    14.642    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wrow_addr[0]
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[12]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.697    16.876    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/aclk
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[12]/C
+                         clock pessimism              0.115    16.991    
+                         clock uncertainty           -0.213    16.778    
+    SLICE_X110Y35        FDCE (Setup_fdce_C_CE)      -0.408    16.370    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[12]
+  -------------------------------------------------------------------
+                         required time                         16.370    
+                         arrival time                         -14.642    
+  -------------------------------------------------------------------
+                         slack                                  1.728    
+
+Slack (MET) :             1.728ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[13]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.646ns  (logic 1.987ns (17.062%)  route 9.659ns (82.938%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=6 MUXF7=1)
+  Clock Path Skew:        -0.005ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 16.876 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.374    10.659    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X80Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/I5
+    SLICE_X80Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.783 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/O
+                         net (fo=1, routed)           0.000    10.783    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1_n_0
+    SLICE_X80Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/I1
+    SLICE_X80Y26         MUXF7 (Prop_muxf7_I1_O)      0.245    11.028 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/O
+                         net (fo=2, routed)           0.718    11.746    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1_n_0
+    SLICE_X80Y27                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/I1
+    SLICE_X80Y27         LUT6 (Prop_lut6_I1_O)        0.298    12.044 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/O
+                         net (fo=7, routed)           1.354    13.398    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/rd_fire
+    SLICE_X101Y38                                                     r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/I1
+    SLICE_X101Y38        LUT4 (Prop_lut4_I1_O)        0.120    13.518 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/O
+                         net (fo=31, routed)          1.124    14.642    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wrow_addr[0]
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[13]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.697    16.876    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/aclk
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[13]/C
+                         clock pessimism              0.115    16.991    
+                         clock uncertainty           -0.213    16.778    
+    SLICE_X110Y35        FDCE (Setup_fdce_C_CE)      -0.408    16.370    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[13]
+  -------------------------------------------------------------------
+                         required time                         16.370    
+                         arrival time                         -14.642    
+  -------------------------------------------------------------------
+                         slack                                  1.728    
+
+Slack (MET) :             1.728ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[4]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.646ns  (logic 1.987ns (17.062%)  route 9.659ns (82.938%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=6 MUXF7=1)
+  Clock Path Skew:        -0.005ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 16.876 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.374    10.659    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X80Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/I5
+    SLICE_X80Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.783 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/O
+                         net (fo=1, routed)           0.000    10.783    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1_n_0
+    SLICE_X80Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/I1
+    SLICE_X80Y26         MUXF7 (Prop_muxf7_I1_O)      0.245    11.028 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/O
+                         net (fo=2, routed)           0.718    11.746    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1_n_0
+    SLICE_X80Y27                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/I1
+    SLICE_X80Y27         LUT6 (Prop_lut6_I1_O)        0.298    12.044 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/O
+                         net (fo=7, routed)           1.354    13.398    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/rd_fire
+    SLICE_X101Y38                                                     r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/I1
+    SLICE_X101Y38        LUT4 (Prop_lut4_I1_O)        0.120    13.518 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/O
+                         net (fo=31, routed)          1.124    14.642    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wrow_addr[0]
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.697    16.876    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/aclk
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[4]/C
+                         clock pessimism              0.115    16.991    
+                         clock uncertainty           -0.213    16.778    
+    SLICE_X110Y35        FDCE (Setup_fdce_C_CE)      -0.408    16.370    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[4]
+  -------------------------------------------------------------------
+                         required time                         16.370    
+                         arrival time                         -14.642    
+  -------------------------------------------------------------------
+                         slack                                  1.728    
+
+Slack (MET) :             1.728ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[5]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.646ns  (logic 1.987ns (17.062%)  route 9.659ns (82.938%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=6 MUXF7=1)
+  Clock Path Skew:        -0.005ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 16.876 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.374    10.659    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X80Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/I5
+    SLICE_X80Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.783 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/O
+                         net (fo=1, routed)           0.000    10.783    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1_n_0
+    SLICE_X80Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/I1
+    SLICE_X80Y26         MUXF7 (Prop_muxf7_I1_O)      0.245    11.028 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/O
+                         net (fo=2, routed)           0.718    11.746    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1_n_0
+    SLICE_X80Y27                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/I1
+    SLICE_X80Y27         LUT6 (Prop_lut6_I1_O)        0.298    12.044 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/O
+                         net (fo=7, routed)           1.354    13.398    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/rd_fire
+    SLICE_X101Y38                                                     r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/I1
+    SLICE_X101Y38        LUT4 (Prop_lut4_I1_O)        0.120    13.518 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/O
+                         net (fo=31, routed)          1.124    14.642    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wrow_addr[0]
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.697    16.876    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/aclk
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[5]/C
+                         clock pessimism              0.115    16.991    
+                         clock uncertainty           -0.213    16.778    
+    SLICE_X110Y35        FDCE (Setup_fdce_C_CE)      -0.408    16.370    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[5]
+  -------------------------------------------------------------------
+                         required time                         16.370    
+                         arrival time                         -14.642    
+  -------------------------------------------------------------------
+                         slack                                  1.728    
+
+Slack (MET) :             1.728ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[6]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.646ns  (logic 1.987ns (17.062%)  route 9.659ns (82.938%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=6 MUXF7=1)
+  Clock Path Skew:        -0.005ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 16.876 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.374    10.659    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X80Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/I5
+    SLICE_X80Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.783 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/O
+                         net (fo=1, routed)           0.000    10.783    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1_n_0
+    SLICE_X80Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/I1
+    SLICE_X80Y26         MUXF7 (Prop_muxf7_I1_O)      0.245    11.028 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/O
+                         net (fo=2, routed)           0.718    11.746    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1_n_0
+    SLICE_X80Y27                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/I1
+    SLICE_X80Y27         LUT6 (Prop_lut6_I1_O)        0.298    12.044 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/O
+                         net (fo=7, routed)           1.354    13.398    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/rd_fire
+    SLICE_X101Y38                                                     r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/I1
+    SLICE_X101Y38        LUT4 (Prop_lut4_I1_O)        0.120    13.518 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/O
+                         net (fo=31, routed)          1.124    14.642    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wrow_addr[0]
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.697    16.876    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/aclk
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[6]/C
+                         clock pessimism              0.115    16.991    
+                         clock uncertainty           -0.213    16.778    
+    SLICE_X110Y35        FDCE (Setup_fdce_C_CE)      -0.408    16.370    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[6]
+  -------------------------------------------------------------------
+                         required time                         16.370    
+                         arrival time                         -14.642    
+  -------------------------------------------------------------------
+                         slack                                  1.728    
+
+Slack (MET) :             1.728ns  (required time - arrival time)
+  Source:                 nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Destination:            nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[7]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_fpga_0  {rise@0.000ns fall@7.000ns period=14.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            14.000ns  (clk_fpga_0 rise@14.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        11.646ns  (logic 1.987ns (17.062%)  route 9.659ns (82.938%))
+  Logic Levels:           10  (LUT2=1 LUT3=1 LUT4=1 LUT6=6 MUXF7=1)
+  Clock Path Skew:        -0.005ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.876ns = ( 16.876 - 14.000 ) 
+    Source Clock Delay      (SCD):    2.996ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.213ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.420ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.702     2.996    nmc_system_i/nmc_axi_wrapper_0/inst/aclk
+    SLICE_X60Y69         FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y69         FDCE (Prop_fdce_C_Q)         0.456     3.452 f  nmc_system_i/nmc_axi_wrapper_0/inst/r_iss_left_reg[5]/Q
+                         net (fo=2, routed)           1.019     4.471    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_sel_q_reg[2]_1[5]
+    SLICE_X59Y69                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/I0
+    SLICE_X59Y69         LUT6 (Prop_lut6_I0_O)        0.124     4.595 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_6/O
+                         net (fo=3, routed)           0.572     5.167    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[5]
+    SLICE_X60Y67                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/I1
+    SLICE_X60Y67         LUT3 (Prop_lut3_I1_O)        0.124     5.291 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left[8]_i_4/O
+                         net (fo=2, routed)           0.583     5.874    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/r_iss_left_reg[7]
+    SLICE_X62Y65                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/I4
+    SLICE_X62Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.998 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/core_bank_q[1]_i_2/O
+                         net (fo=38, routed)          0.597     6.595    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/rst_pipe_reg[1]
+    SLICE_X62Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/I5
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.124     6.719 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_regs/reg_rdata[31]_i_3/O
+                         net (fo=3, routed)           0.603     7.322    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/bus_req
+    SLICE_X64Y64                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/I0
+    SLICE_X64Y64         LUT2 (Prop_lut2_I0_O)        0.124     7.446 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[0].u_bank/gen_macro[2].u_macro/mem_reg_0_i_67__14/O
+                         net (fo=32, routed)          1.715     9.161    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/core_req
+    SLICE_X53Y31                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/I2
+    SLICE_X53Y31         LUT6 (Prop_lut6_I2_O)        0.124     9.285 f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].u_bank/gen_macro[2].u_macro/mem_reg_0_i_24__9/O
+                         net (fo=49, routed)          1.374    10.659    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/core_hit_2
+    SLICE_X80Y26                                                      f  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/I5
+    SLICE_X80Y26         LUT6 (Prop_lut6_I5_O)        0.124    10.783 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1/O
+                         net (fo=1, routed)           0.000    10.783    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_16__1_n_0
+    SLICE_X80Y26                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/I1
+    SLICE_X80Y26         MUXF7 (Prop_muxf7_I1_O)      0.245    11.028 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1/O
+                         net (fo=2, routed)           0.718    11.746    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt_reg[15]_i_7__1_n_0
+    SLICE_X80Y27                                                      r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/I1
+    SLICE_X80Y27         LUT6 (Prop_lut6_I1_O)        0.298    12.044 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wc_cnt[15]_i_3__1/O
+                         net (fo=7, routed)           1.354    13.398    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/rd_fire
+    SLICE_X101Y38                                                     r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/I1
+    SLICE_X101Y38        LUT4 (Prop_lut4_I1_O)        0.120    13.518 r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt[15]_i_1__1/O
+                         net (fo=31, routed)          1.124    14.642    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wrow_addr[0]
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     14.000    14.000 r  
+    PS7_X0Y0             PS7                          0.000    14.000 r  nmc_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    15.088    nmc_system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16                                                    r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    15.179 r  nmc_system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=32693, routed)       1.697    16.876    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/aclk
+    SLICE_X110Y35        FDCE                                         r  nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[7]/C
+                         clock pessimism              0.115    16.991    
+                         clock uncertainty           -0.213    16.778    
+    SLICE_X110Y35        FDCE (Setup_fdce_C_CE)      -0.408    16.370    nmc_system_i/nmc_axi_wrapper_0/inst/u_nmc/u_cluster/g_bank[2].g_pp.u_pp/wr_cnt_reg[7]
+  -------------------------------------------------------------------
+                         required time                         16.370    
+                         arrival time                         -14.642    
+  -------------------------------------------------------------------
+                         slack                                  1.728    
+
+
+
+

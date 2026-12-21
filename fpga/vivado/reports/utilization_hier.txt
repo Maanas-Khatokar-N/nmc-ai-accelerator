@@ -1,0 +1,199 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Mon Dec 21 12:33:53 2026
+| Host         : MKN_Asus running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 6 -file K:/IIT_Dh/Projects/nmc-ai-accelerator/fpga/vivado/reports/utilization_hier.txt
+| Design       : nmc_system_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Physopt postRoute
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------------+-------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                    Instance                   |                                  Module                                 | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------------------+-------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| nmc_system_wrapper                            |                                                                   (top) |      34906 |      29781 |    4938 |  187 | 22402 |    132 |      0 |         72 |
+|   nmc_system_i                                |                                                              nmc_system |      34906 |      29781 |    4938 |  187 | 22402 |    132 |      0 |         72 |
+|     smartconnect_dma                          |                                           nmc_system_smartconnect_dma_0 |       3118 |       2429 |     652 |   37 |  4501 |      0 |      0 |          0 |
+|       inst                                    |                                   nmc_system_smartconnect_dma_0_bd_a966 |       3118 |       2429 |     652 |   37 |  4501 |      0 |      0 |          0 |
+|         m00_exit_pipeline                     |              nmc_system_smartconnect_dma_0_m00_exit_pipeline_imp_H3C6R8 |        633 |        613 |       0 |   20 |   961 |      0 |      0 |          0 |
+|           m00_exit                            |                            nmc_system_smartconnect_dma_0_bd_a966_m00e_0 |        633 |        613 |       0 |   20 |   961 |      0 |      0 |          0 |
+|             inst                              |                       nmc_system_smartconnect_dma_0_sc_exit_v1_0_18_top |        633 |        613 |       0 |   20 |   961 |      0 |      0 |          0 |
+|         m00_nodes                             |                      nmc_system_smartconnect_dma_0_m00_nodes_imp_UFLNH4 |        557 |        347 |     210 |    0 |   533 |      0 |      0 |          0 |
+|           m00_ar_node                         |                          nmc_system_smartconnect_dma_0_bd_a966_m00arn_0 |        123 |         67 |      56 |    0 |   119 |      0 |      0 |          0 |
+|             inst                              |                       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top |        123 |         67 |      56 |    0 |   119 |      0 |      0 |          0 |
+|           m00_aw_node                         |                          nmc_system_smartconnect_dma_0_bd_a966_m00awn_0 |        115 |         67 |      48 |    0 |   114 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized0 |        115 |         67 |      48 |    0 |   114 |      0 |      0 |          0 |
+|           m00_b_node                          |                           nmc_system_smartconnect_dma_0_bd_a966_m00bn_0 |         78 |         74 |       4 |    0 |    55 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized1 |         78 |         74 |       4 |    0 |    55 |      0 |      0 |          0 |
+|           m00_r_node                          |                           nmc_system_smartconnect_dma_0_bd_a966_m00rn_0 |        125 |         73 |      52 |    0 |   123 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized2 |        125 |         73 |      52 |    0 |   123 |      0 |      0 |          0 |
+|           m00_w_node                          |                           nmc_system_smartconnect_dma_0_bd_a966_m00wn_0 |        117 |         67 |      50 |    0 |   122 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized3 |        117 |         67 |      50 |    0 |   122 |      0 |      0 |          0 |
+|         m01_exit_pipeline                     |              nmc_system_smartconnect_dma_0_m01_exit_pipeline_imp_BUH2IC |        152 |        152 |       0 |    0 |   531 |      0 |      0 |          0 |
+|           m01_exit                            |                            nmc_system_smartconnect_dma_0_bd_a966_m01e_0 |        152 |        152 |       0 |    0 |   531 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_exit_v1_0_18_top__parameterized0 |        152 |        152 |       0 |    0 |   531 |      0 |      0 |          0 |
+|         m01_nodes                             |                     nmc_system_smartconnect_dma_0_m01_nodes_imp_1URKM7I |        547 |        347 |     200 |    0 |   498 |      0 |      0 |          0 |
+|           m01_ar_node                         |                          nmc_system_smartconnect_dma_0_bd_a966_m01arn_0 |        111 |         67 |      44 |    0 |   100 |      0 |      0 |          0 |
+|             inst                              |                    nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__1 |        111 |         67 |      44 |    0 |   100 |      0 |      0 |          0 |
+|           m01_aw_node                         |                          nmc_system_smartconnect_dma_0_bd_a966_m01awn_0 |        107 |         67 |      40 |    0 |    89 |      0 |      0 |          0 |
+|             inst                              |    nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized0__1 |        107 |         67 |      40 |    0 |    89 |      0 |      0 |          0 |
+|           m01_b_node                          |                           nmc_system_smartconnect_dma_0_bd_a966_m01bn_0 |         78 |         74 |       4 |    0 |    55 |      0 |      0 |          0 |
+|             inst                              |    nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized1__1 |         78 |         74 |       4 |    0 |    55 |      0 |      0 |          0 |
+|           m01_r_node                          |                           nmc_system_smartconnect_dma_0_bd_a966_m01rn_0 |        126 |         74 |      52 |    0 |   123 |      0 |      0 |          0 |
+|             inst                              |    nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized2__1 |        126 |         74 |      52 |    0 |   123 |      0 |      0 |          0 |
+|           m01_w_node                          |                           nmc_system_smartconnect_dma_0_bd_a966_m01wn_0 |        126 |         66 |      60 |    0 |   131 |      0 |      0 |          0 |
+|             inst                              |    nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized3__1 |        126 |         66 |      60 |    0 |   131 |      0 |      0 |          0 |
+|         s00_entry_pipeline                    |            nmc_system_smartconnect_dma_0_s00_entry_pipeline_imp_1GWV3NB |        515 |        499 |       0 |   16 |   875 |      0 |      0 |          0 |
+|           s00_mmu                             |                          nmc_system_smartconnect_dma_0_bd_a966_s00mmu_0 |        315 |        313 |       0 |    2 |   592 |      0 |      0 |          0 |
+|             inst                              |                        nmc_system_smartconnect_dma_0_sc_mmu_v1_0_16_top |        315 |        313 |       0 |    2 |   592 |      0 |      0 |          0 |
+|           s00_si_converter                    |                          nmc_system_smartconnect_dma_0_bd_a966_s00sic_0 |         84 |         70 |       0 |   14 |    27 |      0 |      0 |          0 |
+|             inst                              |               nmc_system_smartconnect_dma_0_sc_si_converter_v1_0_16_top |         84 |         70 |       0 |   14 |    27 |      0 |      0 |          0 |
+|           s00_transaction_regulator           |                           nmc_system_smartconnect_dma_0_bd_a966_s00tr_0 |        118 |        118 |       0 |    0 |   256 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_dma_0_sc_transaction_regulator_v1_0_12_top |        118 |        118 |       0 |    0 |   256 |      0 |      0 |          0 |
+|         s00_nodes                             |                     nmc_system_smartconnect_dma_0_s00_nodes_imp_1BGHT0T |        670 |        428 |     242 |    0 |   741 |      0 |      0 |          0 |
+|           s00_ar_node                         |                            nmc_system_smartconnect_dma_0_bd_a966_sarn_0 |        144 |         80 |      64 |    0 |   149 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized4 |        144 |         80 |      64 |    0 |   149 |      0 |      0 |          0 |
+|           s00_aw_node                         |                            nmc_system_smartconnect_dma_0_bd_a966_sawn_0 |        144 |         80 |      64 |    0 |   149 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized5 |        144 |         80 |      64 |    0 |   149 |      0 |      0 |          0 |
+|           s00_b_node                          |                             nmc_system_smartconnect_dma_0_bd_a966_sbn_0 |         78 |         76 |       2 |    0 |    62 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized6 |         78 |         76 |       2 |    0 |    62 |      0 |      0 |          0 |
+|           s00_r_node                          |                             nmc_system_smartconnect_dma_0_bd_a966_srn_0 |        158 |        110 |      48 |    0 |   133 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized7 |        158 |        110 |      48 |    0 |   133 |      0 |      0 |          0 |
+|           s00_w_node                          |                             nmc_system_smartconnect_dma_0_bd_a966_swn_0 |        147 |         83 |      64 |    0 |   248 |      0 |      0 |          0 |
+|             inst                              |       nmc_system_smartconnect_dma_0_sc_node_v1_0_19_top__parameterized8 |        147 |         83 |      64 |    0 |   248 |      0 |      0 |          0 |
+|         switchboards                          |                  nmc_system_smartconnect_dma_0_switchboards_imp_1HJPVSP |         37 |         37 |       0 |    0 |   332 |      0 |      0 |          0 |
+|           ar_switchboard                      |                            nmc_system_smartconnect_dma_0_bd_a966_arsw_0 |          0 |          0 |       0 |    0 |    86 |      0 |      0 |          0 |
+|             inst                              |                 nmc_system_smartconnect_dma_0_sc_switchboard_v1_0_9_top |          0 |          0 |       0 |    0 |    86 |      0 |      0 |          0 |
+|           aw_switchboard                      |                            nmc_system_smartconnect_dma_0_bd_a966_awsw_0 |          0 |          0 |       0 |    0 |    86 |      0 |      0 |          0 |
+|             inst                              |              nmc_system_smartconnect_dma_0_sc_switchboard_v1_0_9_top__1 |          0 |          0 |       0 |    0 |    86 |      0 |      0 |          0 |
+|           r_switchboard                       |                             nmc_system_smartconnect_dma_0_bd_a966_rsw_0 |         35 |         35 |       0 |    0 |    70 |      0 |      0 |          0 |
+|             inst                              | nmc_system_smartconnect_dma_0_sc_switchboard_v1_0_9_top__parameterized1 |         35 |         35 |       0 |    0 |    70 |      0 |      0 |          0 |
+|           w_switchboard                       |                             nmc_system_smartconnect_dma_0_bd_a966_wsw_0 |          0 |          0 |       0 |    0 |    88 |      0 |      0 |          0 |
+|             inst                              | nmc_system_smartconnect_dma_0_sc_switchboard_v1_0_9_top__parameterized2 |          0 |          0 |       0 |    0 |    88 |      0 |      0 |          0 |
+|     axi_cdma_0                                |                                                 nmc_system_axi_cdma_0_0 |        808 |        733 |       0 |   75 |  1063 |      0 |      0 |          0 |
+|       U0                                      |                                        nmc_system_axi_cdma_0_0_axi_cdma |        808 |        733 |       0 |   75 |  1063 |      0 |      0 |          0 |
+|         GEN_SIMPLE_MODE.I_SIMPLE_MODE_WRAP    |                            nmc_system_axi_cdma_0_0_axi_cdma_simple_wrap |        808 |        733 |       0 |   75 |  1063 |      0 |      0 |          0 |
+|           GEN_DM_FULL.I_DATAMOVER_FULL        |                                   nmc_system_axi_cdma_0_0_axi_datamover |        684 |        609 |       0 |   75 |   826 |      0 |      0 |          0 |
+|             GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER |                    nmc_system_axi_cdma_0_0_axi_datamover_s2mm_full_wrap |        380 |        340 |       0 |   40 |   466 |      0 |      0 |          0 |
+|             GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER |                    nmc_system_axi_cdma_0_0_axi_datamover_mm2s_full_wrap |        282 |        247 |       0 |   35 |   360 |      0 |      0 |          0 |
+|           I_SIMPLE_REG_MODULE                 |                             nmc_system_axi_cdma_0_0_axi_cdma_reg_module |         93 |         93 |       0 |    0 |   181 |      0 |      0 |          0 |
+|             I_REGISTER_BLOCK                  |                               nmc_system_axi_cdma_0_0_axi_cdma_register |         10 |         10 |       0 |    0 |   105 |      0 |      0 |          0 |
+|             I_AXI_LITE                        |                                nmc_system_axi_cdma_0_0_axi_cdma_lite_if |         79 |         79 |       0 |    0 |    76 |      0 |      0 |          0 |
+|     nmc_axi_wrapper_0                         |                                          nmc_system_nmc_axi_wrapper_0_1 |      25438 |      22034 |    3400 |    4 |  9929 |    132 |      0 |         72 |
+|       inst                                    |                          nmc_system_nmc_axi_wrapper_0_1_nmc_axi_wrapper |      25438 |      22034 |    3400 |    4 |  9929 |    132 |      0 |         72 |
+|         (inst)                                |                          nmc_system_nmc_axi_wrapper_0_1_nmc_axi_wrapper |        184 |        184 |       0 |    0 |   379 |      0 |      0 |          0 |
+|         u_nmc                                 |                                  nmc_system_nmc_axi_wrapper_0_1_nmc_top |      25257 |      21853 |    3400 |    4 |  9550 |    132 |      0 |         72 |
+|           u_regs                              |                                 nmc_system_nmc_axi_wrapper_0_1_nmc_regs |       3237 |       3237 |       0 |    0 |  2163 |      0 |      0 |          0 |
+|           u_cluster                           |                              nmc_system_nmc_axi_wrapper_0_1_nmc_cluster |      22345 |      18941 |    3400 |    4 |  7385 |    132 |      0 |         72 |
+|             g_bank[3].u_unit                  |                               nmc_system_nmc_axi_wrapper_0_1_nmc_unit_8 |       4106 |       3256 |     850 |    0 |  1325 |      0 |      0 |         16 |
+|             g_bank[0].g_pp.u_pp               |                            nmc_system_nmc_axi_wrapper_0_1_postproc_unit |        882 |        881 |       0 |    1 |   513 |      1 |      0 |          2 |
+|             g_bank[0].u_bank                  |                                nmc_system_nmc_axi_wrapper_0_1_sram_bank |        612 |        612 |       0 |    0 |     0 |     32 |      0 |          0 |
+|             g_bank[0].u_unit                  |                                 nmc_system_nmc_axi_wrapper_0_1_nmc_unit |       4095 |       3245 |     850 |    0 |  1325 |      0 |      0 |         16 |
+|             g_bank[1].g_pp.u_pp               |                          nmc_system_nmc_axi_wrapper_0_1_postproc_unit_0 |        883 |        882 |       0 |    1 |   513 |      1 |      0 |          2 |
+|             g_bank[1].u_bank                  |                              nmc_system_nmc_axi_wrapper_0_1_sram_bank_1 |        685 |        685 |       0 |    0 |     5 |     32 |      0 |          0 |
+|             g_bank[1].u_unit                  |                               nmc_system_nmc_axi_wrapper_0_1_nmc_unit_2 |       4088 |       3238 |     850 |    0 |  1327 |      0 |      0 |         16 |
+|             g_bank[2].g_pp.u_pp               |                          nmc_system_nmc_axi_wrapper_0_1_postproc_unit_3 |        884 |        883 |       0 |    1 |   513 |      1 |      0 |          2 |
+|             g_bank[2].u_bank                  |                              nmc_system_nmc_axi_wrapper_0_1_sram_bank_4 |        568 |        568 |       0 |    0 |     0 |     32 |      0 |          0 |
+|             g_bank[2].u_unit                  |                               nmc_system_nmc_axi_wrapper_0_1_nmc_unit_5 |       4099 |       3249 |     850 |    0 |  1327 |      0 |      0 |         16 |
+|             g_bank[3].g_pp.u_pp               |                          nmc_system_nmc_axi_wrapper_0_1_postproc_unit_6 |        880 |        879 |       0 |    1 |   513 |      1 |      0 |          2 |
+|             g_bank[3].u_bank                  |                              nmc_system_nmc_axi_wrapper_0_1_sram_bank_7 |        568 |        568 |       0 |    0 |     0 |     32 |      0 |          0 |
+|     smartconnect_0                            |                                             nmc_system_smartconnect_0_0 |       5528 |       4572 |     886 |   70 |  6876 |      0 |      0 |          0 |
+|       inst                                    |                                     nmc_system_smartconnect_0_0_bd_6040 |       5528 |       4572 |     886 |   70 |  6876 |      0 |      0 |          0 |
+|         m00_exit_pipeline                     |               nmc_system_smartconnect_0_0_m00_exit_pipeline_imp_1H7IT5J |        247 |        241 |       0 |    6 |   375 |      0 |      0 |          0 |
+|           m00_exit                            |                              nmc_system_smartconnect_0_0_bd_6040_m00e_0 |        247 |        241 |       0 |    6 |   375 |      0 |      0 |          0 |
+|             inst                              |                         nmc_system_smartconnect_0_0_sc_exit_v1_0_18_top |        247 |        241 |       0 |    6 |   375 |      0 |      0 |          0 |
+|         m00_nodes                             |                       nmc_system_smartconnect_0_0_m00_nodes_imp_1UKQOFV |        597 |        446 |     150 |    1 |   589 |      0 |      0 |          0 |
+|           m00_ar_node                         |                            nmc_system_smartconnect_0_0_bd_6040_m00arn_0 |        102 |         78 |      24 |    0 |    89 |      0 |      0 |          0 |
+|             inst                              |                         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top |        102 |         78 |      24 |    0 |    89 |      0 |      0 |          0 |
+|           m00_aw_node                         |                            nmc_system_smartconnect_0_0_bd_6040_m00awn_0 |        107 |         94 |      12 |    1 |    89 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized0 |        107 |         94 |      12 |    1 |    89 |      0 |      0 |          0 |
+|           m00_b_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m00bn_0 |         87 |         79 |       8 |    0 |    63 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized1 |         87 |         79 |       8 |    0 |    63 |      0 |      0 |          0 |
+|           m00_r_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m00rn_0 |        131 |         79 |      52 |    0 |   208 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized2 |        131 |         79 |      52 |    0 |   208 |      0 |      0 |          0 |
+|           m00_w_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m00wn_0 |        171 |        117 |      54 |    0 |   140 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized3 |        171 |        117 |      54 |    0 |   140 |      0 |      0 |          0 |
+|         m01_exit_pipeline                     |               nmc_system_smartconnect_0_0_m01_exit_pipeline_imp_1AVCHQV |        177 |        155 |       0 |   22 |   306 |      0 |      0 |          0 |
+|           m01_exit                            |                              nmc_system_smartconnect_0_0_bd_6040_m01e_0 |        177 |        155 |       0 |   22 |   306 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_exit_v1_0_18_top__parameterized0 |        177 |        155 |       0 |   22 |   306 |      0 |      0 |          0 |
+|         m01_nodes                             |                        nmc_system_smartconnect_0_0_m01_nodes_imp_VWMTL9 |        666 |        474 |     190 |    2 |   687 |      0 |      0 |          0 |
+|           m01_ar_node                         |                            nmc_system_smartconnect_0_0_bd_6040_m01arn_0 |        114 |         82 |      32 |    0 |   108 |      0 |      0 |          0 |
+|             inst                              |                      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__2 |        114 |         82 |      32 |    0 |   108 |      0 |      0 |          0 |
+|           m01_aw_node                         |                            nmc_system_smartconnect_0_0_bd_6040_m01awn_0 |        124 |         98 |      24 |    2 |   109 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized0__2 |        124 |         98 |      24 |    2 |   109 |      0 |      0 |          0 |
+|           m01_b_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m01bn_0 |         95 |         81 |      14 |    0 |    75 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized1__2 |         95 |         81 |      14 |    0 |    75 |      0 |      0 |          0 |
+|           m01_r_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m01rn_0 |        145 |         81 |      64 |    0 |   244 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized2__2 |        145 |         81 |      64 |    0 |   244 |      0 |      0 |          0 |
+|           m01_w_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m01wn_0 |        188 |        132 |      56 |    0 |   151 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized3__2 |        188 |        132 |      56 |    0 |   151 |      0 |      0 |          0 |
+|         m02_exit_pipeline                     |               nmc_system_smartconnect_0_0_m02_exit_pipeline_imp_14E5NYV |        224 |        218 |       0 |    6 |   337 |      0 |      0 |          0 |
+|           m02_exit                            |                              nmc_system_smartconnect_0_0_bd_6040_m02e_0 |        224 |        218 |       0 |    6 |   337 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_exit_v1_0_18_top__parameterized1 |        224 |        218 |       0 |    6 |   337 |      0 |      0 |          0 |
+|         m02_nodes                             |                        nmc_system_smartconnect_0_0_m02_nodes_imp_421TP2 |        589 |        446 |     142 |    1 |   577 |      0 |      0 |          0 |
+|           m02_ar_node                         |                            nmc_system_smartconnect_0_0_bd_6040_m02arn_0 |         98 |         78 |      20 |    0 |    83 |      0 |      0 |          0 |
+|             inst                              |                      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__1 |         98 |         78 |      20 |    0 |    83 |      0 |      0 |          0 |
+|           m02_aw_node                         |                            nmc_system_smartconnect_0_0_bd_6040_m02awn_0 |        103 |         94 |       8 |    1 |    83 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized0__1 |        103 |         94 |       8 |    1 |    83 |      0 |      0 |          0 |
+|           m02_b_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m02bn_0 |         86 |         78 |       8 |    0 |    63 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized1__1 |         86 |         78 |       8 |    0 |    63 |      0 |      0 |          0 |
+|           m02_r_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m02rn_0 |        131 |         79 |      52 |    0 |   208 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized2__1 |        131 |         79 |      52 |    0 |   208 |      0 |      0 |          0 |
+|           m02_w_node                          |                             nmc_system_smartconnect_0_0_bd_6040_m02wn_0 |        171 |        117 |      54 |    0 |   140 |      0 |      0 |          0 |
+|             inst                              |      nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized3__1 |        171 |        117 |      54 |    0 |   140 |      0 |      0 |          0 |
+|         s00_entry_pipeline                    |               nmc_system_smartconnect_0_0_s00_entry_pipeline_imp_GWL2C4 |       1388 |       1360 |       0 |   28 |  1733 |      0 |      0 |          0 |
+|           s00_mmu                             |                            nmc_system_smartconnect_0_0_bd_6040_s00mmu_0 |        392 |        389 |       0 |    3 |   701 |      0 |      0 |          0 |
+|             inst                              |                          nmc_system_smartconnect_0_0_sc_mmu_v1_0_16_top |        392 |        389 |       0 |    3 |   701 |      0 |      0 |          0 |
+|           s00_si_converter                    |                            nmc_system_smartconnect_0_0_bd_6040_s00sic_0 |        534 |        517 |       0 |   17 |   436 |      0 |      0 |          0 |
+|             inst                              |                 nmc_system_smartconnect_0_0_sc_si_converter_v1_0_16_top |        534 |        517 |       0 |   17 |   436 |      0 |      0 |          0 |
+|           s00_transaction_regulator           |                             nmc_system_smartconnect_0_0_bd_6040_s00tr_0 |        463 |        455 |       0 |    8 |   596 |      0 |      0 |          0 |
+|             inst                              |        nmc_system_smartconnect_0_0_sc_transaction_regulator_v1_0_12_top |        463 |        455 |       0 |    8 |   596 |      0 |      0 |          0 |
+|         s00_nodes                             |                        nmc_system_smartconnect_0_0_s00_nodes_imp_BGTFYM |        673 |        475 |     198 |    0 |   683 |      0 |      0 |          0 |
+|           s00_ar_node                         |                              nmc_system_smartconnect_0_0_bd_6040_sarn_0 |        139 |         91 |      48 |    0 |   126 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized4 |        139 |         91 |      48 |    0 |   126 |      0 |      0 |          0 |
+|           s00_aw_node                         |                              nmc_system_smartconnect_0_0_bd_6040_sawn_0 |        127 |         91 |      36 |    0 |   112 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized5 |        127 |         91 |      36 |    0 |   112 |      0 |      0 |          0 |
+|           s00_b_node                          |                               nmc_system_smartconnect_0_0_bd_6040_sbn_0 |         86 |         82 |       4 |    0 |    71 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized6 |         86 |         82 |       4 |    0 |    71 |      0 |      0 |          0 |
+|           s00_r_node                          |                               nmc_system_smartconnect_0_0_bd_6040_srn_0 |        168 |        116 |      52 |    0 |   141 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized7 |        168 |        116 |      52 |    0 |   141 |      0 |      0 |          0 |
+|           s00_w_node                          |                               nmc_system_smartconnect_0_0_bd_6040_swn_0 |        155 |         97 |      58 |    0 |   233 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized8 |        155 |         97 |      58 |    0 |   233 |      0 |      0 |          0 |
+|         s01_entry_pipeline                    |              nmc_system_smartconnect_0_0_s01_entry_pipeline_imp_1AIB4JK |        211 |        208 |       0 |    3 |   547 |      0 |      0 |          0 |
+|           s01_mmu                             |                            nmc_system_smartconnect_0_0_bd_6040_s01mmu_0 |        190 |        187 |       0 |    3 |   543 |      0 |      0 |          0 |
+|             inst                              |          nmc_system_smartconnect_0_0_sc_mmu_v1_0_16_top__parameterized0 |        190 |        187 |       0 |    3 |   543 |      0 |      0 |          0 |
+|         s01_nodes                             |                       nmc_system_smartconnect_0_0_s01_nodes_imp_1E1K2NS |        595 |        389 |     206 |    0 |   552 |      0 |      0 |          0 |
+|           s01_ar_node                         |                              nmc_system_smartconnect_0_0_bd_6040_sarn_1 |        130 |         84 |      46 |    0 |   116 |      0 |      0 |          0 |
+|             inst                              |         nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized9 |        130 |         84 |      46 |    0 |   116 |      0 |      0 |          0 |
+|           s01_aw_node                         |                              nmc_system_smartconnect_0_0_bd_6040_sawn_1 |        118 |         84 |      34 |    0 |   104 |      0 |      0 |          0 |
+|             inst                              |        nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized10 |        118 |         84 |      34 |    0 |   104 |      0 |      0 |          0 |
+|           s01_b_node                          |                               nmc_system_smartconnect_0_0_bd_6040_sbn_1 |         80 |         72 |       8 |    0 |    61 |      0 |      0 |          0 |
+|             inst                              |        nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized11 |         80 |         72 |       8 |    0 |    61 |      0 |      0 |          0 |
+|           s01_r_node                          |                               nmc_system_smartconnect_0_0_bd_6040_srn_1 |        131 |         71 |      60 |    0 |   135 |      0 |      0 |          0 |
+|             inst                              |        nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized12 |        131 |         71 |      60 |    0 |   135 |      0 |      0 |          0 |
+|           s01_w_node                          |                               nmc_system_smartconnect_0_0_bd_6040_swn_1 |        137 |         79 |      58 |    0 |   136 |      0 |      0 |          0 |
+|             inst                              |        nmc_system_smartconnect_0_0_sc_node_v1_0_19_top__parameterized13 |        137 |         79 |      58 |    0 |   136 |      0 |      0 |          0 |
+|         switchboards                          |                     nmc_system_smartconnect_0_0_switchboards_imp_IHN196 |        164 |        164 |       0 |    0 |   460 |      0 |      0 |          0 |
+|           ar_switchboard                      |                              nmc_system_smartconnect_0_0_bd_6040_arsw_0 |         28 |         28 |       0 |    0 |    82 |      0 |      0 |          0 |
+|             inst                              |                   nmc_system_smartconnect_0_0_sc_switchboard_v1_0_9_top |         28 |         28 |       0 |    0 |    82 |      0 |      0 |          0 |
+|           aw_switchboard                      |                              nmc_system_smartconnect_0_0_bd_6040_awsw_0 |         20 |         20 |       0 |    0 |    53 |      0 |      0 |          0 |
+|             inst                              |                nmc_system_smartconnect_0_0_sc_switchboard_v1_0_9_top__1 |         20 |         20 |       0 |    0 |    53 |      0 |      0 |          0 |
+|           r_switchboard                       |                               nmc_system_smartconnect_0_0_bd_6040_rsw_0 |         72 |         72 |       0 |    0 |   157 |      0 |      0 |          0 |
+|             inst                              |   nmc_system_smartconnect_0_0_sc_switchboard_v1_0_9_top__parameterized1 |         72 |         72 |       0 |    0 |   157 |      0 |      0 |          0 |
+|           w_switchboard                       |                               nmc_system_smartconnect_0_0_bd_6040_wsw_0 |         39 |         39 |       0 |    0 |   152 |      0 |      0 |          0 |
+|             inst                              |   nmc_system_smartconnect_0_0_sc_switchboard_v1_0_9_top__parameterized2 |         39 |         39 |       0 |    0 |   152 |      0 |      0 |          0 |
++-----------------------------------------------+-------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
