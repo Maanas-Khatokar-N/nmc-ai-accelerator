@@ -11,7 +11,7 @@ _BILINEAR = getattr(Image, "Resampling", Image).BILINEAR
 def preprocess(path, crop=224):
     """-> float32 [3, crop, crop]"""
     img = Image.open(path).convert("RGB")
-    resize = int(crop * 256 / 224)
+    resize = int(crop * 256 / 224)  
     w, h = img.size
     if w <= h: ow, oh = resize, int(resize * h / w)
     else:      oh, ow = resize, int(resize * w / h)
