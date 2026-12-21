@@ -16,9 +16,9 @@ Execution model
 Bank memory map (one element per 32-bit word, same as the RTL testbenches)
   IF region | weight region | OFMap region        sized for the worst job of the plan
 
-  python3 scripts/tiling_plan.py --layer 1-1 --n-if 4 --tc 1 --tk 16     # the paper's CONV1-1 example
-  python3 scripts/tiling_plan.py --auto                                  # search all VGG-16 layers
-  python3 scripts/tiling_plan.py --table table1.csv                      # layer,n_if,tc,tk from the paper
+  python3 fpga/board/tiling_plan.py --layer 1-1 --n-if 4 --tc 1 --tk 16     # the paper's CONV1-1 example
+  python3 fpga/board/tiling_plan.py --auto                                  # search all VGG-16 layers
+  python3 fpga/board/tiling_plan.py --table table1.csv                      # layer,n_if,tc,tk from the paper
 """
 import argparse, csv, itertools, math, sys
 from dataclasses import dataclass, field

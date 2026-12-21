@@ -21,7 +21,7 @@ Do not touch unmapped / read-only addresses from here: an AXI SLVERR becomes a b
 on the PS and can hang the Python process.
 
 Offline self-test (no board, no pynq): --emit ops.txt writes the exact access sequence;
-tb/integration/nmc_axi_replay_tb.v replays it through the RTL and compares with NumPy.
+(the RTL replay testbench for it is not in this repo).
 """
 import argparse, math, sys, time
 import numpy as np

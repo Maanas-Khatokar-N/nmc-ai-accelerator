@@ -7,7 +7,7 @@ On the board (as root), with nmc.bit/.hwh of the DMA build (axi_cdma_0 in the bl
   sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image test_img/ball.jpg
   sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image a.jpg b.jpg c.jpg   # model loaded once
   sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --ref models/vgg16/ref.npz  # bit-exact check
-       --mhz 66.67     set FCLK0 before running (only up to what the timing report allows, see FPGA_SPEEDUP.md)
+       --mhz 66.67     set FCLK0 before running (only up to what the timing report allows, see fpga/vivado/reports/summary.md)
 
   old bitstream (no CDMA):  add --mmio   (keeps on-chip post-proc, sparse FC, model in RAM; loads stay slow)
   post-proc on the ARM:     add --host-pp
@@ -67,7 +67,7 @@ def main():
             cdma = a.cdma_base
             if cdma is None:
                 ips = {k: v for k, v in ol.ip_dict.items() if "cdma" in k.lower()}
-                if not ips: sys.exit("no AXI CDMA in this overlay: rebuild with FPGA_SPEEDUP.md step 2, or run with --mmio")
+                if not ips: sys.exit("no AXI CDMA in this overlay: add an AXI CDMA (axi_cdma_0) to the block design, or run with --mmio")
                 cdma = list(ips.values())[0]["phys_addr"]
             print(f"AXI CDMA at 0x{cdma:08x}, s_axi_mem at 0x{(a.dma_mem_base or a.mem_base):08x} in its map")
         bd = nf.HwBoard(a.cfg_base, a.mem_base, a.banks, a.bank_words, cdma_base=cdma, dma_mem_base=a.dma_mem_base)

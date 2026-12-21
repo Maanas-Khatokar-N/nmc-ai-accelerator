@@ -2,19 +2,19 @@
 """
 PC side: classify images with the bit-exact INTEGER model (what the board must reproduce) and, optionally, FP32 torch.
 
-    python scripts/classify_pc.py --model models/vgg16 --image cat.jpg dog.jpg --classes models/vgg16/classes.txt
-    python scripts/classify_pc.py --model models/vgg16 --image cat.jpg --fp32 --save-ref      # + torch comparison + ref for the board
+    python fpga/scripts/classify_pc.py --model fpga/models/vgg16 --image cat.jpg dog.jpg --classes fpga/models/vgg16/classes.txt
+    python fpga/scripts/classify_pc.py --model fpga/models/vgg16 --image cat.jpg --fp32 --save-ref      # + torch comparison + ref for the board
 
---save-ref writes models/vgg16/ref_<imagename>.npz (+ input_q_<imagename>.npy); on the board then run
-  pynq_run_network.py ... --input input_q_<imagename>.npy --ref ref_<imagename>.npz
+--save-ref writes <model>/ref_<imagename>.npz (+ input_q_<imagename>.npy); on the board then run
+  run_vgg16.py ... --input input_q_<imagename>.npy --ref ref_<imagename>.npz
 to compare every layer of the NMC run with this reference.
---fp32 needs torch/torchvision and also checks that imagenet_pre.py reproduces torchvision's preprocessing.
+--fp32 needs torch/torchvision and also checks that board/preprocess.py reproduces torchvision's preprocessing.
 """
 import argparse, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import vgg_int as vi
-from imagenet_pre import preprocess, quantize_input, load_classes, print_top5
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board"))
+import int_model as vi
+from preprocess import preprocess, quantize_input, load_classes, print_top5
 
 def main():
     ap = argparse.ArgumentParser()

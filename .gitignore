@@ -5,8 +5,8 @@ sim/image
 sim/build
 sim/waveform
 sim/
-scripts/__pycache__/
 patch/
-fpga/__pycache__/
 fpga/models/*/*_wT.npy
 fpga/web/uploads/*
+__pycache__/
+*.pyc
