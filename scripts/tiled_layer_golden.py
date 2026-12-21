@@ -13,6 +13,7 @@ back from every bank -> stitched -> compared bit-exactly with the golden (only t
 import argparse, os, re, subprocess, sys, glob
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fpga", "board"))
 import tiling_plan as tp
 from layer_golden import conv_golden, write_hex
 

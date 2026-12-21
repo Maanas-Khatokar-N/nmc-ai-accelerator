@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Whole-network VGG-16 inference on the PYNQ-Z2 NMC cluster - fast runtime (see nmc_fast.py for what changed).
+Whole-network VGG-16 inference on the PYNQ-Z2 NMC cluster - fast runtime (see nmc_driver.py for what changed).
 
 On the board (as root), with nmc.bit/.hwh of the DMA build (axi_cdma_0 in the block design):
 
-  sudo -E python3 pynq_run_fast.py --bit nmc.bit --model models/vgg16 --image test_img/ball.jpg
-  sudo -E python3 pynq_run_fast.py --bit nmc.bit --model models/vgg16 --image a.jpg b.jpg c.jpg   # model loaded once
-  sudo -E python3 pynq_run_fast.py --bit nmc.bit --model models/vgg16 --ref models/vgg16/ref.npz  # bit-exact check
+  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image test_img/ball.jpg
+  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image a.jpg b.jpg c.jpg   # model loaded once
+  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --ref models/vgg16/ref.npz  # bit-exact check
        --mhz 66.67     set FCLK0 before running (only up to what the timing report allows, see FPGA_SPEEDUP.md)
 
   old bitstream (no CDMA):  add --mmio   (keeps on-chip post-proc, sparse FC, model in RAM; loads stay slow)
@@ -18,7 +18,7 @@ The first run writes transposed FC weights next to the model (L13_fc6_wT.npy ...
 import argparse, json, os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import nmc_fast as nf
+import nmc_driver as nf
 
 def main():
     ap = argparse.ArgumentParser(description="Fast whole-network inference on the PYNQ-Z2 NMC cluster")
@@ -81,7 +81,7 @@ def main():
               " (the other banks' requant/pool runs on the ARM)"))
     inputs = []
     if a.image:
-        from imagenet_pre import preprocess, quantize_input
+        from preprocess import preprocess, quantize_input
         crop, xs = model.input["shape"][1], model.input["x_scale"]
         for f in a.image:
             t0 = time.perf_counter(); x = quantize_input(preprocess(f, crop), xs)
@@ -92,7 +92,7 @@ def main():
     ref = np.load(a.ref) if a.ref else None
     classes = None
     try:
-        from imagenet_pre import load_classes, print_top5
+        from preprocess import load_classes, print_top5
         classes = load_classes(a.classes or os.path.join(a.model, "classes.txt"))
     except ImportError:
         print_top5 = None

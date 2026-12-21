@@ -7,7 +7,7 @@ Layer spec (float):  conv: dict(type="conv", name, w[Cout,Cin,3,3], b[Cout], rel
                      fc:   dict(type="fc",   name, w[out,in],       b[out],  relu=bool, final=bool)
 """
 import numpy as np
-from vgg_int import fold_requant, _conv_mm, maxpool
+from int_model import fold_requant, _conv_mm, maxpool
 
 def float_forward(layers, x, collect=False):
     acts = []

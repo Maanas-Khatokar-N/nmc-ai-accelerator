@@ -9,3 +9,4 @@ scripts/__pycache__/
 patch/
 fpga/__pycache__/
 fpga/models/*/*_wT.npy
+fpga/web/uploads/*

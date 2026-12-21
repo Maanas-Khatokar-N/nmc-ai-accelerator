@@ -36,6 +36,7 @@ from torchvision.models import vgg16, VGG16_Weights
 
 # Import the repository's existing planner, data/program generator and checker.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fpga" / "board"))
 import tiling_plan as tp
 import tiled_layer_golden as tiled
 
@@ -117,7 +118,7 @@ def main():
     required = [
         root / "rtl",
         root / "tb/integration/cluster_tb.v",
-        root / "scripts/tiling_plan.py",
+        root / "fpga/board/tiling_plan.py",
         root / "scripts/tiled_layer_golden.py",
     ]
     missing = [str(p) for p in required if not p.exists()]

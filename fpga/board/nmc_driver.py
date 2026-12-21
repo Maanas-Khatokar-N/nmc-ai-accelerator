@@ -21,13 +21,13 @@ What this runtime does instead
     rows of non-zero activations (pool5 is ~86 % zeros after ReLU) - exact float64 sums, bit-exact
   * Board backends:  HwBoard (CDMA, or --mmio: no DMA, works with the old bitstream)
                      SimBoard (no hardware: emulates the bank memory, conv and post-proc engines, so the
-                               whole host flow can be checked bit-exact against vgg_int / ref.npz on a PC)
+                               whole host flow can be checked bit-exact against int_model / ref.npz on a PC)
 """
 import os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tiling_plan as tp
-import vgg_int as vi
+import int_model as vi
 
 # ----------------------------------------------------------------------------- register map (nmc_regs.v)
 G = dict(ID=0x00, CTRL=0x04, UMASK=0x08, PMASK=0x0C, STATUS=0x10, IRQST=0x20, IRQEN=0x24,

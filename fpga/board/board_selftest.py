@@ -3,8 +3,8 @@
 NMC bring-up ladder for the PYNQ-Z2 (Zynq-7020) overlay.
 
 Run ON THE BOARD (Jupyter terminal / ssh, as root):
-    sudo -E python3 pynq_bringup.py --bit nmc.bit                 # whole ladder
-    sudo -E python3 pynq_bringup.py --bit nmc.bit --stage ids     # one stage
+    sudo -E python3 board_selftest.py --bit nmc.bit                 # whole ladder
+    sudo -E python3 board_selftest.py --bit nmc.bit --stage ids     # one stage
     (nmc.hwh must sit next to nmc.bit, same base name)
 
 Stages (in order, each prints PASS/FAIL, a failing stage stops 'all'):

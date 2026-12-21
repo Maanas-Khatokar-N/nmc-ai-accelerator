@@ -3,10 +3,10 @@
   "port": 8080,
   "demo": false,
   "workdir": "/home/xilinx/jupyter_notebooks/nmc_accelerator",
-  "bringup_cmd": "sudo -E python3 pynq_bringup.py --bit nmc.bit --banks 4 --pp-mask 0xf --no-perf-check",
+  "bringup_cmd": "sudo -E python3 board_selftest.py --bit nmc.bit --banks 4 --pp-mask 0xf --no-perf-check",
   "bringup_once": true,
   "bringup_timeout": 300,
-  "run_cmd": "sudo -E python3 pynq_run_fast.py --bit nmc.bit --banks 4 --model models/vgg16 --image {image} --classes models/vgg16/classes.txt --cdma-base 0x7E200000 --mhz 71.43",
+  "run_cmd": "sudo -E python3 run_vgg16.py --bit nmc.bit --banks 4 --model models/vgg16 --image {image} --classes models/vgg16/classes.txt --cdma-base 0x7E200000 --mhz 71.43",
   "run_timeout": 900,
   "result_json": "",
   "highlights": [
