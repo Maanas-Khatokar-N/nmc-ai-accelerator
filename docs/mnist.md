@@ -17,16 +17,32 @@ The NMC cluster runs **3 × 3, stride-1, pad-1 convolutions** (INT8 × INT8 → 
 
 About 106 k parameters. For comparison, VGG-16 is 15.5 G MACs, so this model is about 14,000× smaller.
 
-**Tiling for the 4 banks** (`fpga/board/models/mnist/tilings.json`, chosen by `train_mnist.py`):
+**Tiling for the 4 banks** (`fpga/board/mnist/model/tilings.json`, chosen by `train_mnist.py`):
 
 | Layer | Plan | Rounds × passes | Compute (estimate) |
 |---|---|---|---|
 | conv1 | *spatial*: 2 × 2 tiles of 14 × 14 outputs, one per bank, all 16 kernels | 1 × 1 | 2,304 cycles |
 | conv2 | *kernel*: the whole 14 × 14 map in every bank, 8 output channels per bank | 1 × 3 (Cin 16 > 7 per RF pass) | 18,432 cycles |
 
-The tiles have to be pool-aligned (even sizes) because the on-chip post-proc pools each tile on its own. That is why conv2 splits by kernels: 14 / 2 = 7 would give odd tiles. In total that is **20,736 NMC cycles = 0.29 ms at 71.43 MHz**, so on the board the per-image time is set by the ARM-side Python (descriptor writes, DMA starts, FC), not by the accelerator.
+The tiles have to be pool-aligned (even sizes) because the on-chip post-proc pools each tile on its own. That is why conv2 splits by kernels: 14 / 2 = 7 would give odd tiles. The MAC work alone is 20,736 cycles. On the board the NMC counters measure **34,808 cycles = 0.49 ms at 71.43 MHz**, because register-file loads and stalls count too. Either way, the per-image time on the board is set by the ARM-side Python (descriptor writes, DMA starts, FC), not by the accelerator.
 
-## 2. Results (verified off-board)
+## 2. Results
+
+### On the PYNQ-Z2 (4 banks, 71.43 MHz)
+
+| | |
+|---|---|
+| Accuracy, first 1000 MNIST test images (`--test 1000`) | **99.10 %** (991 / 1000) |
+| Same predictions as the INT8 model | **1000 / 1000**, bit-exact |
+| Latency per image, input tensor → logits | **30.1 ms** mean (median 30.07 ms, min 29.45 ms) |
+| Throughput | **33 images/s** |
+| NMC compute per image | 34,808 cycles = 0.49 ms |
+| Per-layer `--ref` check | conv1, conv2, fc1 OK; logits identical to the integer reference |
+| Sample photos `mnist/samples/digit_0..9.png` | 10 / 10 correct |
+
+Breakdown for one image (`--image`): DMA load 2.3 ms, accelerator run 3.8 ms, post-proc 4.8 ms, drain 4.3 ms, FC 3.5 ms. The rest of the ~33 ms is Python on the ARM. The first image after start-up takes 64–75 ms because it allocates the DMA buffers.
+
+### Off-board
 
 | Check | Result |
 |---|---|
@@ -35,20 +51,18 @@ The tiles have to be pool-aligned (even sizes) because the on-chip post-proc poo
 | Host flow on the functional cluster model (`run_mnist.py --sim --test 1000`) | 99.10 %, 1000 / 1000 predictions identical to the INT8 model |
 | RTL, random data with the MNIST layer shapes and tilings (`tiled_layer_golden.py`, host noise on) | conv1 and conv2 bit-exact |
 | RTL, a real digit through both conv layers (`run_mnist_rtl.py`) | bit-exact, test image 0 → 7 (correct) |
-| 10 sample "ink on paper" photos (`fpga/board/samples/`) | 10 / 10 correct |
-
-On-board latency and throughput still have to be measured (step 5).
+| 10 sample "ink on paper" photos (`fpga/board/mnist/samples/`) | 10 / 10 correct |
 
 ## 3. Step by step
 
 ### Step 1: train and export (PC, about 2 minutes, NumPy only)
 
-The package is already committed in `fpga/board/models/mnist/`, so this step is only needed to retrain or change the network.
+The package is already committed in `fpga/board/mnist/model/`, so this step is only needed to retrain or change the network.
 
 ```bash
 python3 fpga/scripts/train_mnist.py                  # downloads MNIST into sim/mnist/, 4 epochs, exports
 python3 fpga/scripts/train_mnist.py --epochs 6       # longer
-python3 fpga/scripts/train_mnist.py --from-float fpga/board/models/mnist/float_weights.npz   # re-quantise only
+python3 fpga/scripts/train_mnist.py --from-float fpga/board/mnist/model/float_weights.npz   # re-quantise only
 ```
 
 What it does:
@@ -65,9 +79,9 @@ What it does:
 
 ```bash
 cd fpga/board
-python3 run_mnist.py --sim --ref models/mnist/ref.npz --show   # one image, per-layer bit-exact check
-python3 run_mnist.py --sim --test 1000                         # accuracy over the subset
-python3 run_mnist.py --sim --image samples/digit_3.png --show  # a photo of a digit
+python3 mnist/run_mnist.py --sim --ref mnist/model/ref.npz --show         # one image, per-layer bit-exact check
+python3 mnist/run_mnist.py --sim --test 1000                              # accuracy over the subset
+python3 mnist/run_mnist.py --sim --image mnist/samples/digit_3.png --show # a photo of a digit
 cd ../..
 python3 scripts/run_mnist_rtl.py --index 0                     # real digit through the RTL (iverilog, ~1 min)
 ```
@@ -76,21 +90,13 @@ python3 scripts/run_mnist_rtl.py --index 0                     # real digit thro
 
 ### Step 3: copy to the board
 
-The bitstream is unchanged. Copy only the new files into the folder on the board that already holds `nmc.bit`, `nmc.hwh` and `nmc_driver.py`:
-
-```bash
-scp fpga/board/run_mnist.py fpga/board/preprocess_mnist.py xilinx@<board-ip>:~/nmc/
-scp -r fpga/board/models/mnist xilinx@<board-ip>:~/nmc/models/
-scp -r fpga/board/samples xilinx@<board-ip>:~/nmc/
-```
-
-(`~/nmc` stands for your board folder.) Alternatively, copy the whole `fpga/board/` folder again. Either way, `run_mnist.py`, `models/mnist/` and `samples/` must end up next to `nmc_driver.py`.
+The bitstream is unchanged. Copy the whole `fpga/board/` folder to the board, or at least `driver/`, `mnist/` and `board_selftest.py`. All the commands below run from that folder (the one with `nmc.bit`). Moving an existing board folder from the old flat layout is described in [`vgg16.md`](vgg16.md#step-3-copy-to-the-board).
 
 ### Step 4: bring-up and bit-exact check (board)
 
 ```bash
-sudo -E python3 board_selftest.py --bit nmc.bit                              # as for VGG-16
-sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --ref models/mnist/ref.npz --show
+sudo -E python3 board_selftest.py --bit nmc.bit
+sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --ref mnist/model/ref.npz --show
 ```
 
 Expected output: `conv1 OK`, `conv2 OK`, `fc1 OK`, `logits identical to the integer reference: True`, `prediction: 7`, `RUN PASSED`.
@@ -98,21 +104,29 @@ Expected output: `conv1 OK`, `conv2 OK`, `fc1 OK`, `logits identical to the inte
 ### Step 5: accuracy and speed (board)
 
 ```bash
-sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --test 1000 --json mnist_board.json
+sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --test 1000 --json mnist_board.json
 ```
 
-This prints the accuracy (it should be **99.10 %** on these 1000 images), whether all 1000 predictions equal the INT8 model (`bit-exact`), the per-image latency (mean, median and min, input tensor → logits), the throughput in images/s, and the NMC cycles per image (expect 20,736). The first image is a warm-up that is not timed, because the DMA buffers are allocated on first use.
-
-Record these numbers for the report. The latency here is mostly Python on the 650 MHz Cortex-A9, not the accelerator.
+This prints the accuracy, whether all predictions equal the INT8 model (`bit-exact`), the per-image latency (mean, median and min), the throughput and the NMC cycles per image. The first image is a warm-up that is not timed. The measured numbers are in section 2.
 
 ### Step 6: your own handwriting (board)
 
 ```bash
-sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --image samples/digit_*.png
-sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --image my_seven.jpg --show
+sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --image mnist/samples/digit_*.png
+sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --image my_seven.jpg --show
 ```
 
 Write one digit with a thick dark marker on plain white paper, photograph it straight on, and crop it roughly. `preprocess_mnist.py` then inverts it, removes the background, scales the digit to 20 × 20, and centres it by its centre of mass in a 28 × 28 frame, as the MNIST digits were made. `--show` prints what the network actually sees, which is the first thing to look at if a prediction is wrong. Thin pen strokes, digits touching the edge, or several digits in one photo are the usual causes of errors.
+
+### Step 7: draw digits in the browser (board)
+
+```bash
+cd web && sudo python3 server.py
+```
+
+Open `http://<board-ip>:8080`, choose **MNIST digits**, then either **Draw** a digit with the mouse or a finger or **Upload a photo**, and press **Recognise on accelerator**. Tick *Recognise when I stop drawing* to have it run by itself 0.8 s after the last stroke. The page shows the digit, all ten probabilities, the 28 × 28 image the network actually received, and the timings.
+
+For MNIST the server keeps one `run_mnist.py --serve` process running. It loads the overlay, sets the clock, loads the model and allocates the DMA buffers once, and then answers each drawing in the per-image time above, instead of starting Python and reloading the bitstream for every digit. Running VGG-16 or *Re-initialise board* stops that process first, because they reprogram the FPGA, and it starts again with the next digit. Details: [`fpga/board/web/README.md`](../fpga/board/web/README.md).
 
 ## 4. Making it faster (next steps)
 
@@ -128,8 +142,8 @@ The accelerator itself needs about 0.29 ms per image. To get closer to that:
 | File | Purpose |
 |---|---|
 | `fpga/scripts/train_mnist.py` | train (NumPy), quantise, choose tilings, export the package |
-| `fpga/board/run_mnist.py` | board / `--sim` runner: `--ref`, `--test N`, `--image` |
-| `fpga/board/preprocess_mnist.py` | photo of a digit → MNIST-style 28 × 28 INT8 input |
-| `fpga/board/models/mnist/` | the INT8 model package, tilings, test subset, reference |
-| `fpga/board/samples/digit_0..9.png` | sample digit photos for the demo |
+| `fpga/board/mnist/run_mnist.py` | board / `--sim` runner: `--ref`, `--test N`, `--image`, `--serve` (web console worker) |
+| `fpga/board/mnist/preprocess_mnist.py` | photo or drawing of a digit → MNIST-style 28 × 28 INT8 input |
+| `fpga/board/mnist/model/` | the INT8 model package, tilings, test subset, reference |
+| `fpga/board/mnist/samples/digit_0..9.png` | sample digit photos for the demo |
 | `scripts/run_mnist_rtl.py` | a real digit through the RTL conv layers (iverilog) |

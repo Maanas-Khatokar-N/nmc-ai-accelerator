@@ -44,27 +44,30 @@ tb/
 └── integration/ NMC unit, cluster and register-bus level tests
 scripts/         NumPy golden models that drive the RTL simulations
 fpga/
-├── board/       everything copied to the PYNQ-Z2
-│   ├── nmc.bit / nmc.hwh      bitstream and hardware handoff
-│   ├── nmc_driver.py          register / CDMA driver
-│   ├── run_vgg16.py           network runner (board, or --sim on a PC)
-│   ├── run_mnist.py           MNIST runner: bit-exact check, test-set accuracy/latency, own digit images
-│   ├── board_selftest.py      bring-up checks
-│   ├── tiling_plan.py         layer → job / pass / round splitter
-│   ├── int_model.py           bit-exact integer model and model-package format
-│   ├── preprocess.py          ImageNet preprocessing (resize, crop, normalise)
-│   ├── preprocess_mnist.py    digit photo → MNIST-style 28 × 28 input
-│   ├── models/
-│   │   ├── vgg16/             quantized VGG-16: weights, requant params, tilings, reference
-│   │   ├── mnist/             quantized MNIST CNN: weights, tilings, 1000-image test subset, reference
-│   │   └── synth/             small synthetic network for quick tests
-│   ├── samples/               sample handwritten-digit photos
-│   └── web/                   browser console (server.py, static/)
+├── board/       everything copied to the PYNQ-Z2 (commands run from this folder)
+│   ├── nmc.bit / nmc.hwh      bitstream and hardware handoff (same for every model)
+│   ├── board_selftest.py      bring-up checks (build parameters read from nmc.hwh)
+│   ├── driver/                shared host code
+│   │   ├── nmc_driver.py      register / CDMA driver, network runner, functional cluster model (--sim)
+│   │   ├── tiling_plan.py     layer → job / pass / round splitter
+│   │   └── int_model.py       bit-exact integer model and model-package format
+│   ├── vgg16/
+│   │   ├── run_vgg16.py       VGG-16 runner (board, or --sim on a PC)
+│   │   ├── preprocess.py      ImageNet preprocessing (resize, crop, normalise)
+│   │   └── model/             quantized VGG-16: weights, requant params, tilings, references
+│   ├── mnist/
+│   │   ├── run_mnist.py       MNIST runner: bit-exact check, test-set accuracy/latency, own digits, web worker
+│   │   ├── preprocess_mnist.py  digit photo or drawing → MNIST-style 28 × 28 input
+│   │   ├── model/             quantized MNIST CNN: weights, tilings, 1000-image test subset, reference
+│   │   └── samples/           sample handwritten-digit photos
+│   ├── synth/model/           small synthetic network for quick tests
+│   └── web/                   browser console: pick a model, upload a photo or draw a digit
 ├── scripts/     INT8 quantization, MNIST training/export, ImageNet class export, PC-side classification
 └── vivado/
     ├── scripts/ report generation Tcl
     └── reports/ timing, utilization, power and DRC reports
 docs/
+├── vgg16.md     step-by-step guide: VGG-16 on the board
 ├── mnist.md     step-by-step guide: MNIST CNN on the board
 └── images/      figures used in this README
 ```
@@ -148,13 +151,13 @@ The requant is monotone, so pooling runs first (one requant per pooled output).
 
 ## Execution model
 
-Layers larger than one bank are split in software (`fpga/board/tiling_plan.py`) into spatial tiles (`n_if`), input-channel tiles (`tc`) and kernel tiles (`tk`):
+Layers larger than one bank are split in software (`fpga/board/driver/tiling_plan.py`) into spatial tiles (`n_if`), input-channel tiles (`tc`) and kernel tiles (`tk`):
 
 - **Job:** one spatial tile × kernel tile, owned by one bank.
 - **Pass:** one run over a slice of input channels. Pass 0 stores; later passes run with `accumulate = 1` and add onto the partial OFMap.
 - **Round:** up to 4 jobs, one per bank, run concurrently.
 
-Early layers use a *spatial* policy (banks take different image tiles); deep layers use a *kernel* policy (banks take different output channels). The VGG-16 plan is in `fpga/board/models/vgg16/tilings.json`.
+Early layers use a *spatial* policy (banks take different image tiles); deep layers use a *kernel* policy (banks take different output channels). The VGG-16 plan is in `fpga/board/vgg16/model/tilings.json`.
 
 <p align="center">
   <img src="docs/images/vgg16_tiling.png" alt="VGG-16 tiling plan" width="800">
@@ -209,7 +212,7 @@ The design runs on a **PYNQ-Z2** (`xc7z020clg400-1`, Vivado 2025.2):
 
 ## Results
 
-Measured on the PYNQ-Z2 with `run_vgg16.py`, 4 banks at 71.43 MHz:
+Measured on the PYNQ-Z2 with `run_vgg16.py`, 4 banks at 71.43 MHz (step-by-step guide: [`docs/vgg16.md`](docs/vgg16.md)):
 
 | | |
 |---|---|
@@ -241,10 +244,14 @@ A small digit classifier on the same bitstream: conv1 (1 → 16) and conv2 (16 �
 
 | | |
 |---|---|
-| Work per image | 1.12 M MACs (91 % on the NMC); 20,736 NMC cycles = 0.29 ms at 71.43 MHz |
-| Accuracy, 10,000 MNIST test images | 99.01 % float, **99.03 % INT8** (the integer model the hardware reproduces) |
-| Verification | RTL bit-exact for both conv layers (random and real digits); host flow on the cluster model: 1000 / 1000 predictions identical to the INT8 model |
-| On the PYNQ-Z2 | measure with `run_mnist.py --test 1000` (accuracy, latency per image, images/s) |
+| Work per image | 1.12 M MACs (91 % on the NMC) |
+| Accuracy on the PYNQ-Z2, first 1000 test images | **99.10 %**, all 1000 predictions identical to the INT8 model (bit-exact) |
+| Accuracy, all 10,000 test images (INT8 model) | 99.03 % (float model: 99.01 %) |
+| Latency on the PYNQ-Z2 | **30.1 ms** per image (input tensor → logits), **33 images/s** |
+| NMC compute | 34,808 cycles = 0.49 ms per image; the rest is ARM-side Python |
+| Verification | RTL bit-exact for both conv layers (random data and real digits) |
+
+In the web console you can draw a digit on the screen and have the board recognise it.
 
 ---
 
@@ -297,15 +304,17 @@ python3 scripts/run_mnist_rtl.py --index 0      # a real MNIST digit through the
 
 ```bash
 # integer model on any image
-python3 fpga/scripts/classify_pc.py --model fpga/board/models/vgg16 --image cat.jpg \
-        --classes fpga/board/models/vgg16/classes.txt
+python3 fpga/scripts/classify_pc.py --model fpga/board/vgg16/model --image cat.jpg
 
 # full host flow against a software model of the cluster, checked layer by layer
-python3 fpga/board/run_vgg16.py --sim --model fpga/board/models/vgg16 --ref fpga/board/models/vgg16/ref.npz
+python3 fpga/board/vgg16/run_vgg16.py --sim --ref fpga/board/vgg16/model/ref.npz
 
 # MNIST: train + quantise + export (NumPy only, ~2 min), then the host flow on the cluster model
 python3 fpga/scripts/train_mnist.py
-python3 fpga/board/run_mnist.py --sim --test 1000
+python3 fpga/board/mnist/run_mnist.py --sim --test 1000
+
+# web console without a board (MNIST drawing runs on the cluster model): set "demo": true in config.json
+cd fpga/board/web && python3 server.py
 ```
 
 ### Run on the PYNQ-Z2
@@ -313,23 +322,31 @@ python3 fpga/board/run_mnist.py --sim --test 1000
 Copy `fpga/board/` to the board, then from that folder:
 
 ```bash
-sudo -E python3 board_selftest.py --bit nmc.bit          # bring-up checks
-
-sudo -E python3 run_vgg16.py --bit nmc.bit --banks 4 --model models/vgg16 \
-     --classes models/vgg16/classes.txt --cdma-base 0x7E200000 --mhz 71.43 --image ball.jpg
-
-sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --ref models/vgg16/ref.npz --mhz 71.43   # bit-exact check
+sudo -E python3 board_selftest.py --bit nmc.bit          # bring-up checks (build parameters from nmc.hwh)
 ```
 
-MNIST (same bitstream, see [`docs/mnist.md`](docs/mnist.md)):
+VGG-16 ([`docs/vgg16.md`](docs/vgg16.md)):
 
 ```bash
-sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --ref models/mnist/ref.npz   # bit-exact check
-sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --test 1000                  # accuracy + latency
-sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --image samples/digit_7.png --show
+sudo -E python3 vgg16/run_vgg16.py --bit nmc.bit --mhz 71.43 --image ball.jpg
+sudo -E python3 vgg16/run_vgg16.py --bit nmc.bit --mhz 71.43 --ref vgg16/model/ref.npz      # bit-exact check
 ```
 
-A browser interface is also included: see [`fpga/board/web/README.md`](fpga/board/web/README.md).
+MNIST, same bitstream ([`docs/mnist.md`](docs/mnist.md)):
+
+```bash
+sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --ref mnist/model/ref.npz      # bit-exact check
+sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --test 1000                    # accuracy + latency
+sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --image mnist/samples/digit_7.png --show
+```
+
+Browser console (choose VGG-16 or MNIST; for MNIST draw a digit or upload a photo):
+
+```bash
+cd web && sudo python3 server.py        # then open http://<board-ip>:8080
+```
+
+See [`fpga/board/web/README.md`](fpga/board/web/README.md).
 
 To regenerate the Vivado reports, open the implemented run and `source fpga/vivado/scripts/generate_reports.tcl`.
 

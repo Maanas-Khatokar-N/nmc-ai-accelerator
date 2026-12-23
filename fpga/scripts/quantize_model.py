@@ -6,7 +6,9 @@ Post-training quantisation of a VGG-style float network to the NMC integer forma
 Layer spec (float):  conv: dict(type="conv", name, w[Cout,Cin,3,3], b[Cout], relu=True, pool=1|2)
                      fc:   dict(type="fc",   name, w[out,in],       b[out],  relu=bool, final=bool)
 """
+import os, sys
 import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "driver"))
 from int_model import fold_requant, _conv_mm, maxpool
 
 def float_forward(layers, x, collect=False):

@@ -7,6 +7,10 @@ Run ON THE BOARD (Jupyter terminal / ssh, as root):
     sudo -E python3 board_selftest.py --bit nmc.bit --stage ids     # one stage
     (nmc.hwh must sit next to nmc.bit, same base name)
 
+Build parameters (number of banks, which banks have a post-proc unit, whether the full performance counters
+exist) are read from nmc.hwh, the file Vivado writes with the bitstream, and checked against the CONFIG
+register. So the same command works for every build. --banks / --pp-mask / --no-perf-check override them.
+
 Stages (in order, each prints PASS/FAIL, a failing stage stops 'all'):
     ids        NMC ID, wrapper ID, CONFIG register (bank count)
     regs       register write/read-back (UNIT_MASK, one descriptor word)
@@ -23,7 +27,8 @@ on the PS and can hang the Python process.
 Offline self-test (no board, no pynq): --emit ops.txt writes the exact access sequence;
 (the RTL replay testbench for it is not in this repo).
 """
-import argparse, math, sys, time
+import argparse, math, os, sys, time
+import xml.etree.ElementTree as ET
 import numpy as np
 
 # ----------------------------------------------------------------------------- register map
@@ -108,12 +113,16 @@ class Backend:
         return np.array([self.mem_r(word0 + i) for i in range(n)], dtype=np.uint32)
 
 class HwBackend(Backend):
-    def __init__(self, cfg_base, mem_base, banks, bank_words):
-        super().__init__(banks, bank_words)
+    def __init__(self, cfg_base, mem_base):
+        super().__init__(None, None)
         from pynq import MMIO
-        self.cfg = MMIO(cfg_base, 0x1000)
-        self.mem = MMIO(mem_base, banks * bank_words * 4)
+        self.cfg = MMIO(cfg_base, 0x1000)                # register window first: CONFIG tells the bank count
+        self.mem, self.mem_base = None, mem_base
         self.burst = True                      # bulk transfers through MMIO.array (AXI bursts); --no-burst disables
+    def map_memory(self, banks, bank_words):
+        from pynq import MMIO
+        self.banks, self.bank_words = banks, bank_words
+        self.mem = MMIO(self.mem_base, banks * bank_words * 4)
     def cfg_w(self, off, v): self.cfg.write(off, int(v) & 0xFFFFFFFF)
     def cfg_r(self, off):    return self.cfg.read(off)
     def mem_w(self, w, v):   self.mem.write(w * 4, int(v) & 0xFFFFFFFF)
@@ -172,6 +181,55 @@ class RecordBackend(Backend):
         with open(path, "w") as f:
             for op, a, b, c in self.ops: f.write(f"{op} {a:x} {b:x} {c:x}\n")
             f.write("END 0 0 0\n")
+
+# ----------------------------------------------------------------------------- build parameters
+def hwh_params(bit):
+    """parameters of the nmc_axi_wrapper instance in <bit>.hwh -> dict of ints ({} if no .hwh / no wrapper)"""
+    hwh = os.path.splitext(bit)[0] + ".hwh"
+    if not os.path.exists(hwh): return {}
+    try:
+        for m in ET.parse(hwh).getroot().iter("MODULE"):
+            if m.get("MODTYPE") == "nmc_axi_wrapper":
+                out = {}
+                for q in m.iter("PARAMETER"):
+                    try: out[q.get("NAME")] = int(q.get("VALUE"), 0)
+                    except (TypeError, ValueError): pass
+                return out
+    except ET.ParseError as e:
+        print(f"(could not parse {hwh}: {e})")
+    return {}
+
+def resolve_build(a, be, hw):
+    """fill in a.banks, a.bank_words, a.pp_mask, a.perf_full from (1) the command line, (2) nmc.hwh,
+    (3) the CONFIG register; print where each value came from"""
+    src = {}
+    cfg_banks = None
+    if isinstance(be, HwBackend):
+        cfg = be.cfg_r(G["CONFIG"])
+        if (cfg >> 16) == 512 and 0 < (cfg & 0xFF) <= 16: cfg_banks = cfg & 0xFF
+    if a.banks is not None: src["banks"] = "--banks"
+    elif "NUM_BANKS" in hw:  a.banks = hw["NUM_BANKS"]; src["banks"] = "nmc.hwh"
+    elif cfg_banks:          a.banks = cfg_banks;       src["banks"] = "CONFIG register"
+    else:                    a.banks = 4;               src["banks"] = "default"
+    if a.bank_words is not None: src["words"] = "--bank-words"
+    elif "NUM_MACROS" in hw and "DEPTH_PER_MACRO" in hw:
+        a.bank_words = hw["NUM_MACROS"] * hw["DEPTH_PER_MACRO"]; src["words"] = "nmc.hwh"
+    else: a.bank_words = 32768; src["words"] = "default"
+    full = (1 << a.banks) - 1
+    if a.pp_mask is not None: src["pp"] = "--pp-mask"
+    elif "PP_BANKS" in hw:    a.pp_mask = hw["PP_BANKS"]; src["pp"] = "nmc.hwh"
+    else:                     a.pp_mask = full;           src["pp"] = "default (all banks)"
+    a.pp_mask &= full
+    if a.no_perf_check:       a.perf_full = False; src["perf"] = "--no-perf-check"
+    elif "PERF_FULL" in hw:   a.perf_full = bool(hw["PERF_FULL"]); src["perf"] = "nmc.hwh"
+    else:                     a.perf_full = None; src["perf"] = "detected in the milestone stage"
+    perf = {True: "all counters", False: "cycle counter only (PERF_FULL=0)", None: "auto"}[a.perf_full]
+    print(f"build: {a.banks} banks [{src['banks']}], {a.bank_words} words/bank [{src['words']}], "
+          f"post-proc banks 0x{a.pp_mask:x} [{src['pp']}], perf counters: {perf} [{src['perf']}]")
+    if cfg_banks is not None and cfg_banks != a.banks:
+        why = "drop --banks" if src["banks"] == "--banks" else "is the .hwh from the same build as the .bit?"
+        print(f"WARNING: the CONFIG register says {cfg_banks} banks but {a.banks} are expected ({src['banks']}); "
+              f"the [ids] stage will fail ({why})")
 
 # ----------------------------------------------------------------------------- stages
 def stage_ids(be, a):
@@ -251,7 +309,8 @@ def run_conv(be, a, ifr, ifc, kr, kc, cin, cout, s, bank=0, seed=1, label="conv"
     macs = oh * ow * cout * cin * kr * kc
     print(f"   {label}: {ifr}x{ifc}x{cin} K{kr}x{kc} -> {cout}x{oh}x{ow}, stride {s}, {len(groups)} Cin group(s), "
           f"{macs} MACs, host-side time {dt*1e3:.1f} ms")
-    if tot: print(f"   last group perf: cycles={tot} mac_cycles={mac} mac_ops={ops} PE activity={100.0*ops/(16*mac) if mac else 0:.1f}%")
+    if tot and mac: print(f"   last group perf: cycles={tot} mac_cycles={mac} mac_ops={ops} PE activity={100.0*ops/(16*mac):.1f}%")
+    elif tot: print(f"   last group: {tot} cycles")
     return gold
 
 def run_postproc(be, a, gold, pool, bank=0, relu=1, zp=0, shifts=None, label="postproc"):
@@ -282,7 +341,10 @@ def run_postproc(be, a, gold, pool, bank=0, relu=1, zp=0, shifts=None, label="po
 def stage_milestone(be, a):
     gold = run_conv(be, a, 6, 6, 3, 3, 1, 1, 1, bank=0, seed=3, label="milestone conv")
     if gold is not None:
-        if not a.no_perf_check:
+        if a.perf_full is None:                                  # no .hwh: a build without the full counters reads 0 here
+            a.perf_full = be.cfg_r(BA(0, PERF_F["mac"])) != 0 or not isinstance(be, HwBackend)
+            print(f"   performance counters: {'all present' if a.perf_full else 'cycle counter only (PERF_FULL=0), MAC/ops checks skipped'}")
+        if a.perf_full:
             be.cfg_check(BA(0, PERF_F["mac"]), 9, "milestone MAC cycles (9)")
             be.cfg_check(BA(0, PERF_F["ops"]), 144, "milestone MAC ops (9*16)")
             be.cfg_check(BA(0, PERF_F["stall"]), 0, "milestone stalls")
@@ -322,17 +384,21 @@ def main():
     ap.add_argument("--bit", help="overlay .bit (hardware run)")
     ap.add_argument("--cfg-base", type=lambda x: int(x, 0), default=0x40000000, help="s_axi_cfg base address")
     ap.add_argument("--mem-base", type=lambda x: int(x, 0), default=0x40080000, help="s_axi_mem base address")
-    ap.add_argument("--banks", type=int, default=2)
-    ap.add_argument("--bank-words", type=int, default=32768, help="32-bit words per bank (8 macros x DEPTH_PER_MACRO)")
+    ap.add_argument("--banks", type=int, help="number of banks (default: NUM_BANKS from nmc.hwh, else the CONFIG register)")
+    ap.add_argument("--bank-words", type=int, help="32-bit words per bank (default: NUM_MACROS x DEPTH_PER_MACRO from nmc.hwh, else 32768)")
     ap.add_argument("--stage", default="all", choices=["all"] + [s for s, _ in STAGES])
     ap.add_argument("--ifm", type=int, default=18, help="layer stage: IFMap height/width")
     ap.add_argument("--cin", type=int, default=3); ap.add_argument("--cout", type=int, default=8)
-    ap.add_argument("--pp-mask", type=lambda x: int(x, 0), default=0xFFFF, help="banks that have a post-proc unit (the PP_BANKS build parameter)")
-    ap.add_argument("--no-perf-check", action="store_true", help="build has PERF_FULL=0 (only the cycle counter exists)")
+    ap.add_argument("--pp-mask", type=lambda x: int(x, 0), help="banks that have a post-proc unit (default: PP_BANKS from nmc.hwh)")
+    ap.add_argument("--no-perf-check", action="store_true", help="skip the MAC/ops counter checks (default: from PERF_FULL in nmc.hwh)")
     ap.add_argument("--emit", help="no hardware: write the access sequence to this file (for the RTL replay TB)")
     a = ap.parse_args()
 
+    hw = hwh_params(a.bit) if a.bit else {}
+    if a.bit and not hw:
+        print(f"(no build parameters found in {os.path.splitext(a.bit)[0]}.hwh: using the CONFIG register / defaults)")
     if a.emit:
+        resolve_build(a, None, hw)
         be = RecordBackend(a.banks, a.bank_words)
     else:
         if not a.bit: ap.error("--bit is required (or use --emit)")
@@ -342,7 +408,9 @@ def main():
             from pynq import Clocks
             print(f"PL clock FCLK0 = {Clocks.fclk0_mhz:.2f} MHz")
         except Exception: pass
-        be = HwBackend(a.cfg_base, a.mem_base, a.banks, a.bank_words)
+        be = HwBackend(a.cfg_base, a.mem_base)
+        resolve_build(a, be, hw)
+        be.map_memory(a.banks, a.bank_words)
 
     todo = STAGES if a.stage == "all" else [(n, f) for n, f in STAGES if n == a.stage]
     ok_all = True

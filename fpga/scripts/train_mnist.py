@@ -16,10 +16,10 @@ Network (every conv layer is something the NMC + post-proc unit runs natively):
 Usage (from the repo root):
   python3 fpga/scripts/train_mnist.py                         # download MNIST, train 4 epochs, export
   python3 fpga/scripts/train_mnist.py --data ~/mnist --epochs 5
-  python3 fpga/scripts/train_mnist.py --from-float fpga/board/models/mnist/float_weights.npz   # re-quantise only
+  python3 fpga/scripts/train_mnist.py --from-float fpga/board/mnist/model/float_weights.npz   # re-quantise only
 
-Writes fpga/board/models/mnist/:
-  manifest.json + L*_*.npy   integer model (same format as models/vgg16, see fpga/board/int_model.py)
+Writes fpga/board/mnist/model/:
+  manifest.json + L*_*.npy   integer model (same format as vgg16/model, see fpga/board/driver/int_model.py)
   tilings.json               per-layer tiling for the 4-bank cluster (pool-aligned for the on-chip post-proc)
   test_subset.npz            first --n-test test images, already quantised (int8) + labels, for on-board accuracy runs
   input_q.npy, ref.npz       one test image and its per-layer integer reference (run_mnist.py --ref)
@@ -30,7 +30,7 @@ import argparse, gzip, json, os, sys, time, urllib.request
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, "..", "board")
-sys.path.insert(0, HERE); sys.path.insert(0, BOARD)
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(BOARD, "driver"))
 import int_model as vi
 import tiling_plan as tp
 from quantize_model import quantize_model
@@ -197,7 +197,7 @@ def plan_tilings(model, H, W, nb=4, step_cost=2000):
 def main():
     ap = argparse.ArgumentParser(description="train + quantise + export the MNIST CNN for the NMC cluster")
     ap.add_argument("--data", default=os.path.join(HERE, "..", "..", "sim", "mnist"), help="MNIST idx files (downloaded if missing)")
-    ap.add_argument("--out", default=os.path.join(BOARD, "models", "mnist"))
+    ap.add_argument("--out", default=os.path.join(BOARD, "mnist", "model"))
     ap.add_argument("--epochs", type=int, default=4); ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--lr", type=float, default=2e-3); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n-calib", type=int, default=500); ap.add_argument("--n-test", type=int, default=1000)

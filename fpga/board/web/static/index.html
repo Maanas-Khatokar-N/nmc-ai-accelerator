@@ -49,6 +49,27 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 #preview .sz{color:var(--mute);font-size:13px;font-family:var(--mono)}
 #preview .chg{color:var(--cyan);font-size:13px;margin-top:4px}
 
+/* model picker */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mbtn{border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:10px 12px;text-align:left;font-weight:500;font-size:14.5px}
+.mbtn:hover:not(:disabled){border-color:var(--cyan)}
+.mbtn[aria-pressed="true"]{border-color:var(--copper);background:rgba(242,166,90,.1);color:var(--text)}
+.mbtn:disabled{opacity:.5;cursor:not-allowed}
+#mdesc{margin:10px 0 0;color:var(--mute);font-size:13px}
+/* draw / upload tabs + canvas */
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;border:1px solid var(--line2);background:none;border-radius:9px;padding:7px 10px;font-size:13.5px;color:var(--mute)}
+.tab[aria-selected="true"]{border-color:var(--cyan);color:var(--text);background:rgba(88,214,238,.08)}
+#drawbox{display:none}
+#pad{display:block;width:100%;max-width:280px;aspect-ratio:1;margin:0 auto;border-radius:12px;border:1px solid var(--line2);background:#000;touch-action:none;cursor:crosshair}
+.padrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.padrow label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.digit{font-size:clamp(64px,9vw,96px)!important;font-family:var(--mono);color:var(--cyan)}
+.seen{display:flex;gap:14px;align-items:center;margin-top:14px;color:var(--mute);font-size:13px}
+#quick{margin-top:12px;min-height:22px;text-align:center;font-size:15px;color:var(--mute)}
+#quick b{font-family:var(--mono);font-size:22px;color:var(--cyan);margin:0 4px}
+#seen{width:84px;height:84px;image-rendering:pixelated;border:1px solid var(--line2);border-radius:8px;background:#000}
+.preds .r.hi span:first-child{color:var(--cyan);font-weight:600}
 #run{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--copper);color:#1b1206;font-weight:700;font-size:16px;letter-spacing:.2px;transition:transform .1s,filter .15s}
 #run:hover:not(:disabled){filter:brightness(1.08)}
 #run:active:not(:disabled){transform:translateY(1px)}
@@ -158,8 +179,25 @@ details.con summary{padding:14px 18px;cursor:pointer;color:var(--mute);font-weig
 
   <div class="stage">
     <div style="display:grid;gap:20px">
+      <div class="card" id="modelcard" style="display:none">
+        <h2>Model</h2>
+        <div class="models" id="models" role="group" aria-label="Model to run"></div>
+        <p id="mdesc"></p>
+      </div>
       <div class="card">
-        <h2>Input image</h2>
+        <h2 id="inhead">Input image</h2>
+        <div class="tabs" id="tabs" role="tablist" style="display:none">
+          <button class="tab" role="tab" id="tabDraw" aria-selected="true">Draw</button>
+          <button class="tab" role="tab" id="tabUp" aria-selected="false">Upload a photo</button>
+        </div>
+        <div id="drawbox">
+          <canvas id="pad" width="280" height="280" aria-label="Drawing area: draw one digit with the mouse or your finger"></canvas>
+          <div class="padrow">
+            <label><input type="checkbox" id="auto"> Recognise when I stop drawing</label>
+            <button class="btn2" id="clear" type="button">Clear</button>
+          </div>
+          <div id="quick" aria-live="polite"></div>
+        </div>
         <label id="drop" for="file" tabindex="0">
           <div id="empty">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
@@ -192,8 +230,9 @@ details.con summary{padding:14px 18px;cursor:pointer;color:var(--mute);font-weig
         <h2 id="rh">Result</h2>
         <div class="top1" id="top1">—</div>
         <div class="conf" id="conf"></div>
+        <div class="seen" id="seenbox" style="display:none"><canvas id="seen" width="28" height="28"></canvas><span>What the network saw:<br>28 × 28 after centring and scaling</span></div>
       </div>
-      <div class="card"><h2>Top predictions</h2><div class="preds" id="preds"></div></div>
+      <div class="card"><h2 id="predhead">Top predictions</h2><div class="preds" id="preds"></div></div>
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="acts">
@@ -250,9 +289,59 @@ const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 
 /* ---------- state ---------- */
 let file=null, since=0, runId=-1, lastRendered=-1, lastResult=null, cycle=null, cyc=0;
+let MODELS=[], model=null, mode="draw", drawn=false, lastStatus=null;
 const STEPS=[["Image","Choose a picture to classify"],["Board bring-up","Load the accelerator on the FPGA"],["Accelerator run","Convolutions run next to the memory"],["Results","Prediction and performance"]];
 const stepsEl=$("#steps");
 STEPS.forEach(([t,s])=>{const li=el("li");li.append(el("div","ic"),(()=>{const d=el("div","tx");d.append(el("b",null,t),el("span",null,s));return d})());stepsEl.append(li)});
+const isDigit=()=>model&&model.input==="digit";
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const idleText=()=>isDigit()?"Idle. Draw a digit to begin.":"Idle. Choose an image to begin.";
+
+/* ---------- models ---------- */
+async function loadModels(){
+  let d=null;try{d=await (await fetch("/api/models")).json()}catch(e){return}
+  MODELS=d.models||[];const box=$("#models");box.innerHTML="";
+  MODELS.forEach(m=>{const b=el("button","mbtn",m.label);b.type="button";b.dataset.id=m.id;b.onclick=()=>selectModel(m.id);box.append(b)});
+  $("#modelcard").style.display=MODELS.length>1?"block":"none";
+  const saved=store.get("nmc_model");
+  selectModel(MODELS.some(m=>m.id===saved)?saved:d.default);
+}
+function selectModel(id){
+  const m=MODELS.find(x=>x.id===id);if(!m)return;
+  if(model&&model.id!==id){$("#results").style.display="none";lastRendered=runId}
+  model=m;store.set("nmc_model",id);
+  [...$("#models").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id?"true":"false"));
+  $("#mdesc").textContent=m.description||"";
+  const dg=isDigit();
+  $("#inhead").textContent=dg?"Your digit":"Input image";
+  $("#tabs").style.display=dg?"flex":"none";
+  const st=stepsEl.children[0].querySelector(".tx");st.children[0].textContent=dg?"Digit":"Image";st.children[1].textContent=dg?"Draw or upload one digit (0-9)":"Choose a picture to classify";
+  setMode(dg?mode:"upload",true);
+  if(lastStatus)render(lastStatus);
+}
+function setMode(md,keep){
+  if(!keep||isDigit())mode=md;
+  const draw=isDigit()&&mode==="draw";
+  $("#tabDraw").setAttribute("aria-selected",draw?"true":"false");$("#tabUp").setAttribute("aria-selected",draw?"false":"true");
+  $("#drawbox").style.display=draw?"block":"none";$("#drop").style.display=draw?"none":"block";
+  refreshUI(lastStatus);
+}
+$("#tabDraw").onclick=()=>setMode("draw");$("#tabUp").onclick=()=>setMode("upload");
+
+/* ---------- drawing pad ---------- */
+const pad=$("#pad"),pctx=pad.getContext("2d");let pen=null,autoT=null;
+function clearPad(){pctx.fillStyle="#000";pctx.fillRect(0,0,pad.width,pad.height);drawn=false;clearTimeout(autoT);$("#quick").textContent="";refreshUI(lastStatus)}
+clearPad();
+const ptr=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
+pad.addEventListener("pointerdown",e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);clearTimeout(autoT);pen=ptr(e);
+  pctx.fillStyle="#fff";pctx.beginPath();pctx.arc(pen[0],pen[1],10,0,Math.PI*2);pctx.fill();drawn=true;refreshUI(lastStatus)});
+pad.addEventListener("pointermove",e=>{if(!pen)return;const q=ptr(e);
+  pctx.strokeStyle="#fff";pctx.lineWidth=20;pctx.lineCap="round";pctx.lineJoin="round";
+  pctx.beginPath();pctx.moveTo(pen[0],pen[1]);pctx.lineTo(q[0],q[1]);pctx.stroke();pen=q});
+const penUp=()=>{if(!pen)return;pen=null;if($("#auto").checked&&drawn){clearTimeout(autoT);autoT=setTimeout(()=>{if(!(lastStatus&&lastStatus.status==="running"))$("#run").click()},800)}};
+pad.addEventListener("pointerup",penUp);pad.addEventListener("pointercancel",penUp);
+$("#clear").onclick=clearPad;
+$("#auto").checked=store.get("nmc_auto")==="1";$("#auto").onchange=e=>store.set("nmc_auto",e.target.checked?"1":"0");
 
 function setSteps(st){ // st: array of 'done'|'active'|'err'|''
   [...stepsEl.children].forEach((li,i)=>{li.className=st[i]||"";li.querySelector(".ic").textContent=st[i]==="done"?"✓":st[i]==="err"?"!":""});
@@ -280,10 +369,13 @@ drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDe
 function showMsg(t){$("#msg").textContent=t}
 
 $("#run").onclick=async()=>{
-  if(!file)return; showMsg("");
-  const r=await fetch("/api/run",{method:"POST",headers:{"X-Filename":file.name},body:file});
+  const draw=isDigit()&&mode==="draw";
+  if(draw?!drawn:!file)return; showMsg("");
+  const body=draw?await new Promise(res=>pad.toBlob(res,"image/png")):file;
+  const q=model?"?model="+encodeURIComponent(model.id):"";
+  const r=await fetch("/api/run"+q,{method:"POST",headers:{"X-Filename":draw?"drawing.png":file.name},body});
   const d=await r.json(); if(!r.ok)showMsg(d.error||"Could not start the run.");
-  else {$("#con").open=true;poll(true)}
+  else {if(!draw)$("#con").open=true;poll(true)}
 };
 $("#reinit").onclick=async()=>{
   const r=await fetch("/api/bringup",{method:"POST",body:"{}",headers:{"Content-Type":"application/json"}});
@@ -296,11 +388,12 @@ $("#dl").onclick=()=>{
 };
 
 /* ---------- rendering ---------- */
-let lastStatus=null;
 function refreshUI(d){
   const running=d&&d.status==="running";
-  $("#run").disabled=!file||running;$("#reinit").disabled=running;
-  $("#run").textContent=running?"Running…":"Run on accelerator";
+  const ready=isDigit()&&mode==="draw"?drawn:!!file;
+  $("#run").disabled=!ready||running;$("#reinit").disabled=running;
+  $("#run").textContent=running?"Running…":isDigit()?"Recognise on accelerator":"Run on accelerator";
+  [...$("#models").children].forEach(b=>b.disabled=running);
 }
 function appendLog(lines){
   if(!lines.length)return; const p=$("#log");
@@ -317,9 +410,9 @@ function render(d){
   refreshUI(d);
   clearInterval(cycle);cycle=null;
 
-  const imgDone=file||d.image?"done":"";
+  const imgDone=(isDigit()&&mode==="draw"?drawn:file)||d.image?"done":"";
   let st=[imgDone,"","",""];
-  if(d.status==="idle"){setSteps(st);setChip("","Idle. Choose an image to begin.",false);
+  if(d.status==="idle"){setSteps(st);setChip("",idleText(),false);
     if(d.bringup_done)st[1]="done"; setSteps(st)}
   else if(d.status==="running"){
     const s=d.stage;
@@ -337,17 +430,25 @@ function render(d){
     const failedBring=d.stage==="bringup";
     st=[imgDone,failedBring?"err":"done",failedBring?"":"err",""];setSteps(st);
     setChip("error",d.error||"Something went wrong.",false);showMsg(d.error||"")}
-  if(d.status==="done"&&d.result&&lastRendered!==d.run_id){lastRendered=d.run_id;renderResult(d.result)}
+  if(d.status==="done"&&d.result&&lastRendered!==d.run_id){lastRendered=d.run_id;
+    if(d.model&&model&&d.model!==model.id&&MODELS.some(m=>m.id===d.model))selectModel(d.model);
+    renderResult(d.result)}
 }
 function renderResult(r){
   lastResult=r;$("#results").style.display="block";
   $("#demoBanner").style.display=r.demo?"inline-block":"none";
-  const p=r.predictions||[];
-  if(p.length){$("#rh").textContent="Prediction";$("#top1").textContent=p[0].label;
+  const p=r.predictions||[], dg=isDigit()&&Array.isArray(r.probabilities);
+  $("#top1").className="top1"+(dg?" digit":"");
+  $("#predhead").textContent=dg?"Probability of each digit":"Top predictions";
+  const sb=$("#seenbox");sb.style.display=Array.isArray(r.input28)&&r.input28.length===784?"flex":"none";
+  if(sb.style.display==="flex"){const c=$("#seen").getContext("2d"),im=c.createImageData(28,28);
+    r.input28.forEach((v,i)=>{im.data[4*i]=im.data[4*i+1]=im.data[4*i+2]=v;im.data[4*i+3]=255});c.putImageData(im,0,0)}
+  if(p.length){$("#rh").textContent=(model&&model.result_title)||"Prediction";$("#top1").textContent=p[0].label;
     $("#conf").innerHTML="";$("#conf").append(el("b",null,p[0].score.toFixed(1)+"%"),(()=>{const b=el("div","bar");const i=el("i");i.style.width="0";b.append(i);requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=Math.min(100,p[0].score)+"%"));return b})())}
   else{$("#rh").textContent="Run complete";$("#top1").textContent="Finished";$("#conf").textContent="No class labels were found in the output."}
   const pe=$("#preds");pe.innerHTML="";
-  p.forEach(x=>{const row=el("div","r");row.append(el("span",null,x.label),el("span",null,x.score.toFixed(1)+"%"));const b=el("div","bar"),i=el("i");i.style.width=Math.min(100,x.score)+"%";b.append(i);row.append(b);pe.append(row)});
+  const rows=dg?r.probabilities.map((s,i)=>({label:String(i),score:s})):p;
+  rows.forEach(x=>{const row=el("div","r"+(dg&&p.length&&x.label===p[0].label?" hi":""));row.append(el("span",null,x.label),el("span",null,x.score.toFixed(1)+"%"));const b=el("div","bar"),i=el("i");i.style.width=Math.min(100,x.score)+"%";b.append(i);row.append(b);pe.append(row)});
   if(!p.length)pe.append(el("span",null,"—"));
   const t=$("#tiles");t.innerHTML="";
   const hl=[...r.highlights];
@@ -357,11 +458,14 @@ function renderResult(r){
     if(r.layer_header){const tr=el("tr");r.layer_header.forEach(x=>tr.append(el("th",null,x)));lt.append(tr)}
     r.layers.forEach(L=>{const tr=el("tr");tr.append(el("td",null,L.name),el("td",null,L.shape));L.cols.forEach(x=>tr.append(el("td",null,x)));lt.append(tr)});
   }else{lt.append(el("tr"))}
-  if(r.verdict){const v=r.verdict.toUpperCase();$("#rh").textContent="Network run "+v.toLowerCase();$("#rh").className=v==="PASSED"?"ok":"bad"}
+  $("#rh").className="";
+  if(r.verdict){const v=r.verdict.toUpperCase();$("#rh").textContent=((model&&model.result_title)||"Network run")+" · run "+v.toLowerCase();$("#rh").className=v==="PASSED"?"ok":"bad"}
   const tb=$("#dtable");tb.innerHTML="";
   Object.entries(r.details||{}).forEach(([k,v])=>{const tr=el("tr");tr.append(el("td",null,k),el("td",null,v));tb.append(tr)});
   if(!Object.keys(r.details||{}).length){const tr=el("tr");tr.append(el("td",null,"No key: value lines found"),el("td",null,"see console"));tb.append(tr)}
-  $("#results").scrollIntoView({behavior:"smooth",block:"start"});
+  if(dg){const t=(r.highlights||[]).find(h=>/^inference time/i.test(h.label));const q=$("#quick");q.innerHTML="";
+    q.append(document.createTextNode("Recognised"),el("b",null,p.length?p[0].label:"?"),document.createTextNode((p.length?p[0].score.toFixed(1)+" %":"")+(t?"  ·  "+t.value+" "+t.unit+(r.demo?" (simulation)":" on the board"):"")))}
+  else $("#results").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 /* ---------- polling ---------- */
@@ -375,7 +479,7 @@ async function poll(now){
   }catch(e){$("#board").textContent="Board unreachable";$("#dot").className="dot off"}
   timer=setTimeout(poll,d&&d.status==="running"?600:2000);
 }
-poll();
+loadModels().then(()=>poll());
 </script>
 </body>
 </html>

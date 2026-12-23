@@ -2,11 +2,12 @@
 """
 Whole-network VGG-16 inference on the PYNQ-Z2 NMC cluster - fast runtime (see nmc_driver.py for what changed).
 
-On the board (as root), with nmc.bit/.hwh of the DMA build (axi_cdma_0 in the block design):
+On the board (as root), from the board folder (nmc.bit/.hwh of the DMA build, axi_cdma_0 in the block design):
 
-  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image ball.jpg
-  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --image a.jpg b.jpg c.jpg   # model loaded once
-  sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --ref models/vgg16/ref.npz  # bit-exact check
+  sudo -E python3 vgg16/run_vgg16.py --bit nmc.bit --mhz 71.43 --image ball.jpg
+  sudo -E python3 vgg16/run_vgg16.py --bit nmc.bit --mhz 71.43 --image a.jpg b.jpg c.jpg      # model loaded once
+  sudo -E python3 vgg16/run_vgg16.py --bit nmc.bit --mhz 71.43 --ref vgg16/model/ref.npz      # bit-exact check
+  --model defaults to vgg16/model (any package in the same format works, e.g. --model synth/model)
        --mhz 66.67     set FCLK0 before running (only up to what the timing report allows, see fpga/vivado/reports/summary.md)
 
   old bitstream (no CDMA):  add --mmio   (keeps on-chip post-proc, sparse FC, model in RAM; loads stay slow)
@@ -17,14 +18,16 @@ The first run writes transposed FC weights next to the model (L13_fc6_wT.npy ...
 """
 import argparse, json, os, sys, time
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+BOARD = os.path.dirname(HERE)
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(BOARD, "driver"))
 import nmc_driver as nf
 
 def main():
     ap = argparse.ArgumentParser(description="Fast whole-network inference on the PYNQ-Z2 NMC cluster")
     ap.add_argument("--bit"); ap.add_argument("--sim", action="store_true", help="no hardware: functional model")
     ap.add_argument("--mmio", action="store_true", help="no CDMA in the overlay: ARM copies (old bitstream)")
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--model", default=os.path.join(HERE, "model"), help="model package (default vgg16/model)")
     ap.add_argument("--tilings", help="default <model>/tilings.json")
     ap.add_argument("--image", nargs="+"); ap.add_argument("--classes")
     ap.add_argument("--input", help="quantised int8 input [C,H,W] .npy (default <model>/input_q.npy)")

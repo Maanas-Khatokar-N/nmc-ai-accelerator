@@ -3,70 +3,10 @@
   "port": 8080,
   "demo": false,
   "workdir": "..",
-  "bringup_cmd": "sudo -E python3 board_selftest.py --bit nmc.bit --banks 4 --pp-mask 0xf --no-perf-check",
+  "bringup_cmd": "sudo -E python3 board_selftest.py --bit nmc.bit",
   "bringup_once": true,
   "bringup_timeout": 300,
-  "run_cmd": "sudo -E python3 run_vgg16.py --bit nmc.bit --banks 4 --model models/vgg16 --image {image} --classes models/vgg16/classes.txt --cdma-base 0x7E200000 --mhz 71.43",
-  "run_timeout": 900,
-  "result_json": "",
-  "highlights": [
-    {
-      "label": "Inference time (per image)",
-      "regex": "inference time \\(input tensor -> logits\\): ([\\d\\.]+) s",
-      "unit": "s"
-    },
-    {
-      "label": "Throughput (compute only)",
-      "regex": "([\\d\\.]+) GOPS",
-      "unit": "GOPS"
-    },
-    {
-      "label": "NMC compute cycles",
-      "regex": "NMC compute (\\d+) cycles",
-      "unit": "cycles"
-    },
-    {
-      "label": "NMC compute time",
-      "regex": "cycles = ([\\d\\.]+) s at",
-      "unit": "s"
-    },
-    {
-      "label": "Accelerator clock",
-      "regex": " s at ([\\d\\.]+) MHz",
-      "unit": "MHz"
-    },
-    {
-      "label": "MACs",
-      "regex": "\\((\\d+) MACs",
-      "unit": ""
-    },
-    {
-      "label": "DMA load + descriptors",
-      "regex": "load\\+desc ([\\d\\.]+) s",
-      "unit": "s"
-    },
-    {
-      "label": "Accelerator run",
-      "regex": "host:.*?\\brun ([\\d\\.]+) s",
-      "unit": "s"
-    },
-    {
-      "label": "Post-proc (on chip)",
-      "regex": "post-proc ([\\d\\.]+) s",
-      "unit": "s"
-    },
-    {
-      "label": "Drain (DMA)",
-      "regex": "drain ([\\d\\.]+) s",
-      "unit": "s"
-    },
-    {
-      "label": "FC layers (ARM)",
-      "regex": "FC ([\\d\\.]+) s",
-      "unit": "s"
-    }
-  ],
-  "prediction_regex": "^\\s*\\d+[\\.\\)]\\s+(.+?)\\s{2,}([\\d\\.]+)\\s*%.*$",
+  "default_model": "vgg16",
   "stage_markers": [
     {
       "regex": "load",
@@ -81,5 +21,87 @@
       "phase": "store"
     }
   ],
-  "verdict_regex": "NETWORK RUN (\\w+)"
+  "models": {
+    "vgg16": {
+      "label": "VGG-16",
+      "description": "ImageNet classifier, 1000 classes. Upload a photo. About 10 s per image on the board.",
+      "input": "photo",
+      "result_title": "Prediction",
+      "run_cmd": "sudo -E python3 vgg16/run_vgg16.py --bit nmc.bit --image {image} --cdma-base 0x7E200000 --mhz 71.43",
+      "run_timeout": 900,
+      "top_k": 5,
+      "highlights": [
+        {
+          "label": "Inference time (per image)",
+          "regex": "inference time \\(input tensor -> logits\\): ([\\d\\.]+) s",
+          "unit": "s"
+        },
+        {
+          "label": "Throughput (compute only)",
+          "regex": "([\\d\\.]+) GOPS",
+          "unit": "GOPS"
+        },
+        {
+          "label": "NMC compute cycles",
+          "regex": "NMC compute (\\d+) cycles",
+          "unit": "cycles"
+        },
+        {
+          "label": "NMC compute time",
+          "regex": "cycles = ([\\d\\.]+) s at",
+          "unit": "s"
+        },
+        {
+          "label": "Accelerator clock",
+          "regex": " s at ([\\d\\.]+) MHz",
+          "unit": "MHz"
+        },
+        {
+          "label": "MACs",
+          "regex": "\\((\\d+) MACs",
+          "unit": ""
+        },
+        {
+          "label": "DMA load + descriptors",
+          "regex": "load\\+desc ([\\d\\.]+) s",
+          "unit": "s"
+        },
+        {
+          "label": "Accelerator run",
+          "regex": "host:.*?\\brun ([\\d\\.]+) s",
+          "unit": "s"
+        },
+        {
+          "label": "Post-proc (on chip)",
+          "regex": "post-proc ([\\d\\.]+) s",
+          "unit": "s"
+        },
+        {
+          "label": "Drain (DMA)",
+          "regex": "drain ([\\d\\.]+) s",
+          "unit": "s"
+        },
+        {
+          "label": "FC layers (ARM)",
+          "regex": "FC ([\\d\\.]+) s",
+          "unit": "s"
+        }
+      ],
+      "prediction_regex": "^\\s*\\d+[\\.\\)]\\s+(.+?)\\s{2,}([\\d\\.]+)\\s*%.*$",
+      "verdict_regex": "NETWORK RUN (\\w+)"
+    },
+    "mnist": {
+      "label": "MNIST digits",
+      "description": "Handwritten digit 0-9. Draw it on the screen or upload a photo. The board stays set up between digits.",
+      "input": "digit",
+      "result_title": "Digit",
+      "worker_cmd": "sudo -E python3 mnist/run_mnist.py --bit nmc.bit --mhz 71.43 --serve",
+      "worker_start_timeout": 180,
+      "run_timeout": 60,
+      "demo_worker_cmd": "python3 mnist/run_mnist.py --sim --serve",
+      "top_k": 10,
+      "highlights": [],
+      "verdict_regex": "^RUN (PASSED|FAILED)"
+    }
+  }
 }

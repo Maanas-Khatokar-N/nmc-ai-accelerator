@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Run a real MNIST digit through the RTL: both conv layers of the MNIST model on the 4-bank NMC cluster
-(iverilog, tb/integration/cluster_tb.v), with the same tilings the board uses (models/mnist/tilings.json).
+(iverilog, tb/integration/cluster_tb.v), with the same tilings the board uses (fpga/board/mnist/model/tilings.json).
 
     python3 scripts/run_mnist_rtl.py                 # test image 0
     python3 scripts/run_mnist_rtl.py --index 7 --noise
@@ -15,14 +15,14 @@ import argparse, glob, json, os, subprocess, sys
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "fpga", "board"))
+sys.path.insert(0, os.path.join(ROOT, "fpga", "board", "driver"))
 import tiling_plan as tp
 import int_model as vi
 from tiled_layer_golden import build_program, check, DATA
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=os.path.join(ROOT, "fpga", "board", "models", "mnist"))
+    ap.add_argument("--model", default=os.path.join(ROOT, "fpga", "board", "mnist", "model"))
     ap.add_argument("--index", type=int, default=0, help="image of <model>/test_subset.npz")
     ap.add_argument("--noise", action="store_true", help="random host traffic on the bank ports")
     a = ap.parse_args()
