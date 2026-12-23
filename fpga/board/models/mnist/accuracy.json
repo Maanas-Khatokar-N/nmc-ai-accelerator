@@ -1,0 +1,8 @@
+{
+ "float_acc": 0.9901,
+ "int8_acc": 0.9903,
+ "n_test_images": 10000,
+ "int8_acc_subset": 0.991,
+ "n_subset": 1000,
+ "macs_per_image": 1117056
+}

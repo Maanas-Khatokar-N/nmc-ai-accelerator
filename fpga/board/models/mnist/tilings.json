@@ -1,0 +1,25 @@
+{
+ "banks": 4,
+ "layers": {
+  "conv1": {
+   "n_if": 2,
+   "tc": 1,
+   "tk": 1,
+   "policy": "spatial",
+   "est_cycles": 2304,
+   "host_words": 14144,
+   "rounds": 1,
+   "passes": 1
+  },
+  "conv2": {
+   "n_if": 1,
+   "tc": 1,
+   "tk": 4,
+   "policy": "kernel",
+   "est_cycles": 18432,
+   "host_words": 27264,
+   "rounds": 1,
+   "passes": 3
+  }
+ }
+}

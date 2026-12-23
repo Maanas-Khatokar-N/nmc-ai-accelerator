@@ -1,0 +1,63 @@
+{
+ "input": {
+  "shape": [
+   1,
+   28,
+   28
+  ],
+  "x_scale": 0.02221643079922894,
+  "dataset": "mnist",
+  "mean": 0.1307,
+  "std": 0.3081
+ },
+ "layers": [
+  {
+   "type": "conv",
+   "name": "conv1",
+   "relu": 1,
+   "pad": 1,
+   "pool": 2,
+   "cin": 1,
+   "cout": 16,
+   "w": "L00_conv1_w.npy",
+   "bias": "L00_conv1_bias.npy",
+   "mult": "L00_conv1_mult.npy",
+   "shift": "L00_conv1_shift.npy"
+  },
+  {
+   "type": "conv",
+   "name": "conv2",
+   "relu": 1,
+   "pad": 1,
+   "pool": 2,
+   "cin": 16,
+   "cout": 32,
+   "w": "L01_conv2_w.npy",
+   "bias": "L01_conv2_bias.npy",
+   "mult": "L01_conv2_mult.npy",
+   "shift": "L01_conv2_shift.npy"
+  },
+  {
+   "type": "fc",
+   "name": "fc1",
+   "relu": 1,
+   "nin": 1568,
+   "nout": 64,
+   "w": "L02_fc1_w.npy",
+   "bias": "L02_fc1_bias.npy",
+   "mult": "L02_fc1_mult.npy",
+   "shift": "L02_fc1_shift.npy"
+  },
+  {
+   "type": "fc",
+   "name": "fc2",
+   "relu": 0,
+   "nin": 64,
+   "nout": 10,
+   "final": 1,
+   "w": "L03_fc2_w.npy",
+   "bias": "L03_fc2_bias.npy",
+   "scale": "L03_fc2_scale.npy"
+  }
+ ]
+}

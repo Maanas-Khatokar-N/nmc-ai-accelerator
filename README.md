@@ -8,7 +8,7 @@
 
 ---
 
-This repository implements a near-memory computing (NMC) architecture for CNN inference in synthesizable Verilog, verifies it bit-exactly against NumPy golden models, and runs the full **VGG-16** network on a **PYNQ-Z2** FPGA with the on-board ARM as host.
+This repository implements a near-memory computing (NMC) architecture for CNN inference in synthesizable Verilog, verifies it bit-exactly against NumPy golden models, and runs the full **VGG-16** network and a small **MNIST** CNN on a **PYNQ-Z2** FPGA with the on-board ARM as host.
 The architecture is based on *"A Scalable All-Digital Near-Memory Computing Architecture for Edge AIoT Applications"* (IEEE Access, 2025).
 
 ## Contents
@@ -48,19 +48,24 @@ fpga/
 │   ├── nmc.bit / nmc.hwh      bitstream and hardware handoff
 │   ├── nmc_driver.py          register / CDMA driver
 │   ├── run_vgg16.py           network runner (board, or --sim on a PC)
+│   ├── run_mnist.py           MNIST runner: bit-exact check, test-set accuracy/latency, own digit images
 │   ├── board_selftest.py      bring-up checks
 │   ├── tiling_plan.py         layer → job / pass / round splitter
 │   ├── int_model.py           bit-exact integer model and model-package format
 │   ├── preprocess.py          ImageNet preprocessing (resize, crop, normalise)
+│   ├── preprocess_mnist.py    digit photo → MNIST-style 28 × 28 input
 │   ├── models/
 │   │   ├── vgg16/             quantized VGG-16: weights, requant params, tilings, reference
+│   │   ├── mnist/             quantized MNIST CNN: weights, tilings, 1000-image test subset, reference
 │   │   └── synth/             small synthetic network for quick tests
+│   ├── samples/               sample handwritten-digit photos
 │   └── web/                   browser console (server.py, static/)
-├── scripts/     INT8 quantization, ImageNet class export, PC-side classification
+├── scripts/     INT8 quantization, MNIST training/export, ImageNet class export, PC-side classification
 └── vivado/
     ├── scripts/ report generation Tcl
     └── reports/ timing, utilization, power and DRC reports
 docs/
+├── mnist.md     step-by-step guide: MNIST CNN on the board
 └── images/      figures used in this README
 ```
 
@@ -230,6 +235,17 @@ ARM-side preparation of the next tiles (3.82 s) overlaps with accelerator runs. 
   <em>Figure 7: Per-layer log of a VGG-16 run on the PYNQ-Z2</em>
 </p>
 
+### MNIST CNN
+
+A small digit classifier on the same bitstream: conv1 (1 → 16) and conv2 (16 → 32), each 3 × 3 + ReLU + 2 × 2 max-pool on the NMC, then fc1 (1568 → 64) and fc2 (64 → 10) on the ARM. Step-by-step guide: [`docs/mnist.md`](docs/mnist.md).
+
+| | |
+|---|---|
+| Work per image | 1.12 M MACs (91 % on the NMC); 20,736 NMC cycles = 0.29 ms at 71.43 MHz |
+| Accuracy, 10,000 MNIST test images | 99.01 % float, **99.03 % INT8** (the integer model the hardware reproduces) |
+| Verification | RTL bit-exact for both conv layers (random and real digits); host flow on the cluster model: 1000 / 1000 predictions identical to the INT8 model |
+| On the PYNQ-Z2 | measure with `run_mnist.py --test 1000` (accuracy, latency per image, images/s) |
+
 ---
 
 ## Getting started
@@ -274,6 +290,7 @@ python3 scripts/tiled_layer_golden.py --small   # tiled layers on the 4-bank clu
 python3 scripts/postproc_golden.py              # post-processing unit
 python3 scripts/cluster_pp_golden.py            # post-processing on all banks
 python3 scripts/run_vgg16_conv1_1.py --image path/to/image.jpg   # VGG-16 CONV1-1 through the RTL
+python3 scripts/run_mnist_rtl.py --index 0      # a real MNIST digit through the RTL conv layers
 ```
 
 ### Run on a PC (no board)
@@ -285,6 +302,10 @@ python3 fpga/scripts/classify_pc.py --model fpga/board/models/vgg16 --image cat.
 
 # full host flow against a software model of the cluster, checked layer by layer
 python3 fpga/board/run_vgg16.py --sim --model fpga/board/models/vgg16 --ref fpga/board/models/vgg16/ref.npz
+
+# MNIST: train + quantise + export (NumPy only, ~2 min), then the host flow on the cluster model
+python3 fpga/scripts/train_mnist.py
+python3 fpga/board/run_mnist.py --sim --test 1000
 ```
 
 ### Run on the PYNQ-Z2
@@ -298,6 +319,14 @@ sudo -E python3 run_vgg16.py --bit nmc.bit --banks 4 --model models/vgg16 \
      --classes models/vgg16/classes.txt --cdma-base 0x7E200000 --mhz 71.43 --image ball.jpg
 
 sudo -E python3 run_vgg16.py --bit nmc.bit --model models/vgg16 --ref models/vgg16/ref.npz --mhz 71.43   # bit-exact check
+```
+
+MNIST (same bitstream, see [`docs/mnist.md`](docs/mnist.md)):
+
+```bash
+sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --ref models/mnist/ref.npz   # bit-exact check
+sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --test 1000                  # accuracy + latency
+sudo -E python3 run_mnist.py --bit nmc.bit --mhz 71.43 --image samples/digit_7.png --show
 ```
 
 A browser interface is also included: see [`fpga/board/web/README.md`](fpga/board/web/README.md).
@@ -314,7 +343,8 @@ To regenerate the Vivado reports, open the implemented run and `source fpga/viva
 | Host interface | `nmc_regs`, `nmc_axi_wrapper` |
 | NMC unit | `milestone1`, `address_generator`, `rf_pe_integration`, `layer_golden` |
 | Cluster | `cluster`, `postproc`, `cluster_pp`, `nmc_regs_cluster` |
-| Board | `board_selftest.py`, `run_vgg16.py --ref` |
+| Networks | `run_mnist_rtl.py` (MNIST conv layers through the RTL cluster) |
+| Board | `board_selftest.py`, `run_vgg16.py --ref`, `run_mnist.py --ref` / `--test` |
 
 Integration tests can inject random host traffic to exercise the conflict and retry paths.
 
