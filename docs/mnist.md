@@ -128,16 +128,7 @@ Open `http://<board-ip>:8080`, choose **MNIST digits**, then either **Draw** a d
 
 For MNIST the server keeps one `run_mnist.py --serve` process running. It loads the overlay, sets the clock, loads the model and allocates the DMA buffers once, and then answers each drawing in the per-image time above, instead of starting Python and reloading the bitstream for every digit. Running VGG-16 or *Re-initialise board* stops that process first, because they reprogram the FPGA, and it starts again with the next digit. Details: [`fpga/board/web/README.md`](../fpga/board/web/README.md).
 
-## 4. Making it faster (next steps)
-
-The accelerator itself needs about 0.29 ms per image. To get closer to that:
-
-- **4 images per round**: give each bank a whole image (conv1 + conv2 of one image per bank) instead of splitting one image over 4 banks. That cuts the per-image host work by about 4×.
-- **Resident weights**: the conv weights (4.8 k words) fit in every bank. Load them once instead of once per image, and only DMA the 28 × 28 input.
-- **Pre-built descriptors**: the register values are the same for every image, so write them once and only press `CONV_START` / `PP_START` per step.
-- **FC on the NMC**: an FC layer is a 1 × 1 conv over a 1 × 1 map. It would run at low PE utilisation, but the ARM work would be gone.
-
-## 5. Files
+## 4. Files
 
 | File | Purpose |
 |---|---|
